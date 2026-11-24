@@ -37,6 +37,8 @@ AI 问答依赖 chat 模型端点，首次使用前需配置：
 
 Esther 内置 MCP（Model Context Protocol）服务器，端点为 `http://<host>:8000/api/mcp`（streamable HTTP）。任何支持 streamable HTTP 的 MCP 客户端（Claude Code、Cursor 等）均可接入。
 
+> MCP 是平台的**可选增强层**：MCP 服务挂载在 `/api/mcp`，相关依赖缺失或挂载失败时仅记录日志并跳过，不会阻断主服务与其他功能。
+
 **第一步：创建 MCP API Token**
 
 左侧导航进入 **MCP API Token** 页 → **新建 Token** → 命名（如"Claude Code（数据组）"）并选择有效期（30 / 90 / 365 天或永不过期）。Token 明文仅在创建时显示一次，请立即保存；不再使用时支持随时吊销。

@@ -37,7 +37,7 @@ Table-level lineage (table → table) is derived automatically by grouping colum
 | **Best for** | Interactive exploration | Integration, batch calls | Scripting, CI, offline analysis |
 | **Input** | SQL text + dialect | SQL + dialect + optional schemas | SQL text or a `.sql` file |
 | **Output** | Interactive graph + data table + JSON | JSON (same as the UI's JSON tab) | JSON or terminal tables |
-| **See** | Chapter 3 | Chapter 8 | Chapter 9 |
+| **See** | Chapter 3 | Chapter 9 | Chapter 10 |
 
 All three share the same parsing engine and produce identical result structures.
 
@@ -229,7 +229,7 @@ This is the persistent form of the lineage graph, answering "if I change this co
 1. **Build persistent lineage**: **metadata extraction pipelines** (Chapter 5) save lineage from data-source metadata and SQL scripts into the embedded graph database (Kuzu), creating a **lineage snapshot** after every effective change.
 2. **Browse & query**: open any data asset's detail page and switch to the **Lineage** tab. The query toolbar is identical to the analysis page (direction / depth / endpoint tracing / type filters), traversing server-side from that asset; database / schema assets have no single start point and show the whole graph with a "lineage objects (N)" stat.
 3. **Snapshot comparison**: every effective change creates a new lineage version, which you can diff against previous ingestion versions.
-4. **Multi-hop traversal**: tracing runs to full depth by default (no hard cap); control it with the API's `depth` parameter (see [8.2](#82-lineage-query-endpoints-login-token-required)).
+4. **Multi-hop traversal**: tracing runs to full depth by default (no hard cap); control it with the API's `depth` parameter (see [9.2](#92-lineage-query-endpoints-login-token-required)).
 
 > Relationship to the analysis page (Chapter 3): that page is an ad-hoc sandbox that does not write to the graph database; only pipeline-generated lineage is persisted and participates in cross-object tracing.
 
@@ -243,6 +243,32 @@ Three ways to feed schema information to the parser:
 | **Paste DDL** | Include `CREATE TABLE` statements in the SQL | Same, with no extra parameter |
 | **Metadata extraction** | Configure a data source or SQL package and run a pipeline | Whole-database parsing with view-definition traversal (view → view → table) |
 
-Example `table_schemas` usage: [8.1](#81-analysis-endpoint).
+Example `table_schemas` usage: [9.1](#91-analysis-endpoint).
+
+### 4.9 MyBatis ORM lineage
+
+Beyond SQL, Esther parses **MyBatis Mapper XML** directly, extracting the SQL inside `<select>` / `<insert>` / `<update>` / `<delete>` mapping statements into column-level lineage — data flow hidden inside mapper files is no longer a black box.
+
+**Command-line entry**
+
+```bash
+# Analyze a whole file (table output, with a statement overview)
+esther-cli.exe orm analyze --file UserMapper.xml
+
+# Selected statements only, JSON output
+esther-cli.exe orm analyze -f UserMapper.xml --statement getUser --format json
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `--file / -f` | Mapper XML file (**required**) |
+| `--framework` | ORM framework; currently `mybatis` (default) |
+| `--dialect / -d` | Dialect for statement SQL, default `mysql` |
+| `--statement / -s` | Statement id filter (exact match, repeatable, e.g. `getUser#selectKey`) |
+| `--format` | `json` or `table` (default) |
+
+- The table output includes a **statement overview** (statement_id / kind / database_id / confidence / dialect & tags) plus nodes / edges / warnings;
+- ORM lineage is **isomorphic** to SQL lineage (the same node / edge model and graph interactions), gated by the license feature `orm`; unauthorized use fails fast with guidance (exit code 3);
+- Full parameter reference: [10.3](#103-orm-lineage-mybatis-mapper-xml-orm-analyze).
 
 ---

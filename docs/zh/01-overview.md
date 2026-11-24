@@ -24,9 +24,11 @@
 ### 1.3 典型能力一览
 
 - 列级血缘：精确到字段，区分直传 / 转换 / 聚合 / 过滤 / 关联等 9 种边类型
-- 30 种 SQL 方言（含 GaussDB），覆盖主流数据库与达梦、人大金仓等信创数据库，支持方言自动检测
+- 30 种 SQL 方言（含 GaussDB），覆盖主流数据库与达梦、人大金仓等信创数据库，支持方言自动检测；方言、ETL 工具、ORM 框架均按 License 白名单随版本开通（全集：30 种方言 + 5 种 ETL 工具 + MyBatis）
 - 存储过程深度解析：PL/SQL、PL/pgSQL、T-SQL、MySQL 存储过程，含变量、游标、控制流、触发器
 - ETL 工具作业血缘：Kettle、SSIS、DataX、Informatica PowerCenter、dbt 作业文件直接解析为列级血缘
+- ORM 血缘：MyBatis Mapper XML 直接解析为列级血缘（`esther-cli orm analyze`）
+- IDE 插件：官方插件 **Shumai Toolkit**（VS Code / JetBrains 双版本），连接本机 / 内网引擎即可在编辑器中分析血缘（见第 8 章）
 - AI 智能体助手：智能问答与血缘诊断，支持接入自定义大模型端点（OpenAI 兼容接口、DeepSeek、通义千问等）
 - 内置 MCP Server：Claude Desktop、Cursor 等 AI 客户端可通过 MCP 直连查询血缘，支持访问令牌管理
 - 数据质量引擎：质量规则绑定资产、定时调度、异步执行、Webhook 告警，支持行级采样与参考数据集核查

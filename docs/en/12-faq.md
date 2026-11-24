@@ -1,4 +1,4 @@
-# 11. FAQ & Known Limitations
+# 12. FAQ & Known Limitations
 
 
 **Q: Auto-detection picked the wrong dialect.**
@@ -39,7 +39,7 @@ Our finance team verifies payment within 1 business day of receipt; the order th
 
 **Q: Can I get an invoice?**
 
-VAT general and special invoices are supported. You can request an invoice from the console after payment.
+VAT general invoices are supported. You can request an invoice from the console after payment.
 
 **Q: What if I change computers?**
 
@@ -52,4 +52,3 @@ No. Expiration only disables paid features; local data is fully preserved and re
 **Q: Which deployment options are supported?**
 
 Three delivery forms — Windows / Linux / Docker — all running fully offline; data never leaves your intranet.
-

@@ -3,7 +3,7 @@
 
 After opening the system in your browser:
 
-1. Sign in on the login page with the administrator account (see [2.3](#23-runtime-data--accounts) for the default).
+1. Sign in on the login page with the administrator account (see [2.1](#21-personal-edition-windows-single-machine-package) for the default).
 2. Click **Data Lineage** (**数据血缘**) in the navigation bar. On first load the page **automatically runs a demo SQL** and renders the lineage graph — you see results immediately.
 3. Paste your own SQL into the editor (multiple statements, stored procedures and CREATE statements are all fine).
 4. Pick the dialect from the dropdown; leave **Auto-detect** if unsure.

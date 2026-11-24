@@ -1,9 +1,9 @@
-# 8. REST API Reference
+# 9. REST API Reference
 
 
 Interactive API documentation (Swagger UI): `http://<server-ip>:8000/docs`
 
-### 8.1 Analysis endpoint
+### 9.1 Analysis endpoint
 
 Endpoint: `POST /api/analyze`
 
@@ -61,7 +61,7 @@ Endpoint: `POST /api/analyze`
 
 Node `type` is the node type (COLUMN / PARAMETER / VARIABLE / LITERAL …); edge `type` values are listed in [4.5](#45-how-to-read-the-lineage-graph).
 
-### 8.2 Lineage query endpoints (login token required)
+### 9.2 Lineage query endpoints (login token required)
 
 | Endpoint | Purpose |
 |----------|---------|
@@ -97,11 +97,11 @@ Node `type` is the node type (COLUMN / PARAMETER / VARIABLE / LITERAL …); edge
 | `view.endpoints` | `upstream` / `downstream` / omitted | Endpoint tracing: return only the start node plus furthest origins / final destinations |
 | `view.show_isolated` | boolean, default `false` | In a whole-graph view, keep nodes without any lineage relations |
 
-**Response (excerpt)**: `nodes` / `edges` (same structure as [8.1](#81-analysis-endpoint)) plus `stats` (`result_nodes` / `result_edges` / `result_containers` …), `truncated` (whether the result was cut off) and `max_depth` (the actually reachable maximum depth from the start point).
+**Response (excerpt)**: `nodes` / `edges` (same structure as [9.1](#91-analysis-endpoint)) plus `stats` (`result_nodes` / `result_edges` / `result_containers` …), `truncated` (whether the result was cut off) and `max_depth` (the actually reachable maximum depth from the start point).
 
 > Migration note: the old `GET /api/v1/lineage/{fqn}` and `GET /api/v1/lineage/manifest` endpoints have been replaced by `POST /api/v1/lineage/query`; existing integrations should move to the new endpoint.
 
-### 8.3 Extraction pipeline endpoints (login token required)
+### 9.3 Extraction pipeline endpoints (login token required)
 
 | Endpoint | Purpose |
 |----------|---------|
@@ -114,7 +114,14 @@ Node `type` is the node type (COLUMN / PARAMETER / VARIABLE / LITERAL …); edge
 | `GET /api/v1/pipelines/{id}/runs/{run_id}/log` | View a run log (`…/log/download` to download) |
 | `POST /api/v1/pipelines/{id}/runs/{run_id}/orphans/adopt` | Adopt orphan tables into the asset catalog |
 
-### 8.4 Other endpoints
+### 9.4 License endpoints (no login token required before activation)
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /api/license` | Current license status: `ok` / `mode` / `reason` / `edition` / `features` (effective feature set) / `tier` / `expires_at` / `days_left` / `dialect_whitelist` / `etl_whitelist` / `orm_whitelist` / `fingerprint` (this machine), plus license ownership info (customer name / serial number, …) |
+| `POST /api/license/activate` | Import license text and **activate hot**: body `{"content": "<raw esther.lic file text>"}`. The full verification chain (parse → signature → fingerprint / version / expiry rules) must pass before the file is written; it takes effect immediately, no restart needed. Failure returns 400 with a readable reason |
+
+### 9.5 Other endpoints
 
 | Endpoint | Purpose |
 |----------|---------|

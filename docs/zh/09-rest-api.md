@@ -1,9 +1,9 @@
-# 8. REST API 参考
+# 9. REST API 参考
 
 
 所有接口的交互式文档（Swagger UI）位于：`http://<服务器IP>:8000/docs`
 
-### 8.1 分析接口
+### 9.1 分析接口
 
 接口：`POST /api/analyze`
 
@@ -61,7 +61,7 @@
 
 节点 `type` 为节点类型（COLUMN / PARAMETER / VARIABLE / LITERAL …），边 `type` 取值见 [4.5 边类型](#45-读懂血缘图)。
 
-### 8.2 血缘查询接口（需登录 Token）
+### 9.2 血缘查询接口（需登录 Token）
 
 | 接口 | 用途 |
 |------|------|
@@ -97,11 +97,11 @@
 | `view.endpoints` | `upstream` / `downstream` / 省略 | 端点追溯：只返回起点 + 最上游来源 / 最终去向 |
 | `view.show_isolated` | 布尔，默认 `false` | 整图视图下是否保留没有任何血缘关系的孤立节点 |
 
-**响应（节选）**：`nodes` / `edges`（结构与 [8.1](#81-分析接口) 一致）+ `stats`（`result_nodes` / `result_edges` / `result_containers` 等）、`truncated`（结果是否被截断）、`max_depth`（起点沿该方向实际可达的最大深度）。
+**响应（节选）**：`nodes` / `edges`（结构与 [9.1](#91-分析接口) 一致）+ `stats`（`result_nodes` / `result_edges` / `result_containers` 等）、`truncated`（结果是否被截断）、`max_depth`（起点沿该方向实际可达的最大深度）。
 
 > 迁移说明：旧版的 `GET /api/v1/lineage/{fqn}` 与 `GET /api/v1/lineage/manifest` 接口已由 `POST /api/v1/lineage/query` 取代，原有集成请改用新接口。
 
-### 8.3 采集任务接口（需登录 Token）
+### 9.3 采集任务接口（需登录 Token）
 
 | 接口 | 用途 |
 |------|------|
@@ -114,7 +114,14 @@
 | `GET /api/v1/pipelines/{id}/runs/{run_id}/log` | 查看运行日志（`…/log/download` 下载） |
 | `POST /api/v1/pipelines/{id}/runs/{run_id}/orphans/adopt` | 孤儿表归入资产库 |
 
-### 8.4 其他接口
+### 9.4 授权接口（激活前无需登录 Token）
+
+| 接口 | 用途 |
+|------|------|
+| `GET /api/license` | 当前授权状态：`ok` / `mode` / `reason` / `edition` / `features`（生效特性集）/ `tier`（档位）/ `expires_at` / `days_left` / `dialect_whitelist`（方言白名单）/ `etl_whitelist`（ETL 工具白名单）/ `orm_whitelist`（ORM 框架白名单）/ `fingerprint`（本机指纹），以及授权归属信息（客户名 / 序列号等） |
+| `POST /api/license/activate` | 导入授权文件文本并**热生效**：请求体 `{"content": "<esther.lic 文件原文>"}`。完整校验链（解析 → 验签 → 指纹 / 版本 / 到期规则）通过才落盘，写入即生效、无需重启；失败返回 400 及可直读的原因 |
+
+### 9.5 其他接口
 
 | 接口 | 用途 |
 |------|------|

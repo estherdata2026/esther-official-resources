@@ -24,9 +24,11 @@
 ### 1.3 Capability highlights
 
 - Column-level lineage with 9 edge types (direct / transform / aggregation / filter / join / …)
-- 30 SQL dialects (including GaussDB) covering mainstream databases and Chinese domestic databases, with automatic detection
+- 30 SQL dialects (including GaussDB) covering mainstream databases and Chinese domestic databases, with automatic detection; dialects, ETL tools and ORM frameworks are unlocked per the license whitelist by edition (full set: 30 dialects + 5 ETL tools + MyBatis)
 - Deep procedure parsing: PL/SQL, PL/pgSQL, T-SQL, MySQL procedures — variables, cursors, control flow, triggers
 - ETL tool lineage: Kettle, SSIS, DataX, Informatica PowerCenter and dbt job files parsed directly into column-level lineage
+- ORM lineage: MyBatis Mapper XML parsed directly into column-level lineage (`esther-cli orm analyze`)
+- IDE plugin: the official **Shumai Toolkit** plugin (VS Code / JetBrains editions) — analyze lineage in the editor against your local / intranet engine (see Chapter 8)
 - AI assistant: intelligent Q&A and lineage diagnosis, with pluggable model endpoints (OpenAI-compatible APIs, DeepSeek, Qwen, …)
 - Built-in MCP server: AI clients such as Claude Desktop and Cursor can query lineage directly via MCP, with access token management
 - Data quality engine: quality rules bound to assets, scheduled runs, asynchronous execution and Webhook alerts, with row-level sampling and reference dataset checks

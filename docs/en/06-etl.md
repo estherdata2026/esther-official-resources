@@ -37,7 +37,7 @@ Beyond SQL, Esther parses job files from mainstream ETL tools directly and produ
 | `POST /api/v1/etl/analyze` | JSON body: `content` (file content) + `path` (file name) + `tool` (default `auto`), optional `default_dialect` / `connection_dialects` / `transformer_udfs` / `catalog_json` |
 | `POST /api/v1/etl/analyze/upload` | multipart upload; parameters passed as form fields; for dbt attach the `catalog` file |
 
-The response is isomorphic to the SQL analysis response (`nodes` / `edges` / `warnings` / `metadata_tree`) plus `tool`, `job` (job & step outline) and `dialect_report`. ETL lineage is persisted into the graph database as well (analysis IDs prefixed with `etl:`) and can be traced via the [lineage query endpoints](#82-lineage-query-endpoints-login-token-required).
+The response is isomorphic to the SQL analysis response (`nodes` / `edges` / `warnings` / `metadata_tree`) plus `tool`, `job` (job & step outline) and `dialect_report`. ETL lineage is persisted into the graph database as well (analysis IDs prefixed with `etl:`) and can be traced via the [lineage query endpoints](#92-lineage-query-endpoints-login-token-required).
 
 > ETL lineage analysis is gated by the license feature `etl`; without it the API returns 403 with application guidance instead of failing silently.
 

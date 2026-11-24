@@ -37,7 +37,7 @@ SQL 之外，Esther 还能直接解析主流 ETL 工具的作业文件，产出�
 | `POST /api/v1/etl/analyze` | JSON body：`content`（文件内容）+ `path`（文件名）+ `tool`（默认 `auto`），可选 `default_dialect` / `connection_dialects` / `transformer_udfs` / `catalog_json` |
 | `POST /api/v1/etl/analyze/upload` | multipart 文件上传，参数以 form 字段传递；dbt 可附加 `catalog` 文件 |
 
-返回结构与 SQL 分析接口同构（`nodes` / `edges` / `warnings` / `metadata_tree`），另含 `tool`、`job`（作业与步骤概要）与 `dialect_report`。ETL 血缘同样写入图数据库（分析 ID 带 `etl:` 前缀），可通过[血缘查询接口](#82-血缘查询接口需登录-token)追溯。
+返回结构与 SQL 分析接口同构（`nodes` / `edges` / `warnings` / `metadata_tree`），另含 `tool`、`job`（作业与步骤概要）与 `dialect_report`。ETL 血缘同样写入图数据库（分析 ID 带 `etl:` 前缀），可通过[血缘查询接口](#92-血缘查询接口需登录-token)追溯。
 
 > ETL 血缘分析受 license `etl` 特性门禁；未开通时返回 403 并附申请指引，不会静默失败。
 

@@ -37,6 +37,8 @@ On the lineage analysis result page, click **AI Diagnosis**:
 
 Esther has a built-in MCP (Model Context Protocol) server at `http://<host>:8000/api/mcp` (streamable HTTP). Any MCP client that supports streamable HTTP (Claude Code, Cursor, …) can connect.
 
+> MCP is an **optional enhancement layer**: the MCP service is mounted at `/api/mcp`; if its dependencies are missing or the mount fails, it is skipped with a log entry and never blocks the main service or any other feature.
+
 **Step 1: create an MCP API token**
 
 Open **MCP API Token** in the left navigation → **Create Token** → name it (e.g. "Claude Code (data team)") and pick an expiry (30 / 90 / 365 days or never). The token is shown in plain text only once — save it immediately; it can be revoked at any time.
