@@ -1,7 +1,7 @@
 # 6. ETL Tool Lineage Analysis
 
 
-Beyond SQL, Esther parses job files from mainstream ETL tools directly and produces column-level lineage graphs **isomorphic** to SQL lineage — the same graph interactions, the same query API, the same graph database. What happens "inside the ETL tool" is no longer a black box.
+Beyond SQL, DataZhagu parses job files from mainstream ETL tools directly and produces column-level lineage graphs **isomorphic** to SQL lineage — the same graph interactions, the same query API, the same graph database. What happens "inside the ETL tool" is no longer a black box.
 
 ### 6.1 Supported ETL tools
 

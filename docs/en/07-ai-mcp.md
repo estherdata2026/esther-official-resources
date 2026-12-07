@@ -1,7 +1,7 @@
 # 7. AI Assistant & MCP
 
 
-Esther ships a built-in **AI assistant** (a paid module) and an **MCP server**, making it possible to "ask the data" and "use lineage inside AI tools".
+DataZhagu ships a built-in **AI assistant** (a paid module) and an **MCP server**, making it possible to "ask the data" and "use lineage inside AI tools".
 
 ### 7.1 Prerequisite: connect a model (Model Access)
 
@@ -35,7 +35,7 @@ On the lineage analysis result page, click **AI Diagnosis**:
 
 ### 7.4 MCP server: connect AI clients directly
 
-Esther has a built-in MCP (Model Context Protocol) server at `http://<host>:8000/api/mcp` (streamable HTTP). Any MCP client that supports streamable HTTP (Claude Code, Cursor, …) can connect.
+DataZhagu has a built-in MCP (Model Context Protocol) server at `http://<host>:8000/api/mcp` (streamable HTTP). Any MCP client that supports streamable HTTP (Claude Code, Cursor, …) can connect.
 
 > MCP is an **optional enhancement layer**: the MCP service is mounted at `/api/mcp`; if its dependencies are missing or the mount fails, it is skipped with a log entry and never blocks the main service or any other feature.
 

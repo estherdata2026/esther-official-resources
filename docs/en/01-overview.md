@@ -1,11 +1,11 @@
 # 1. Product Overview
 
 
-**Esther** is an enterprise **data lineage & data intelligence platform**. Beyond parsing SQL text, it reads job files from ETL tools such as Kettle, SSIS, DataX, Informatica and dbt, and extracts **column-level** data flow relationships — where a report field's data comes from, what computations and transformation steps happen along the way, and where it flows to — presented as an interactive lineage graph. On top of that, Esther ships a metadata asset catalog, a data quality engine, an AI assistant and an MCP server, turning lineage from "a picture" into live data you can query, chat with, and plug into AI workflows.
+**DataZhagu™** is an enterprise **data lineage & data intelligence platform**. Beyond parsing SQL text, it reads job files from ETL tools such as Kettle, SSIS, DataX, Informatica and dbt, and extracts **column-level** data flow relationships — where a report field's data comes from, what computations and transformation steps happen along the way, and where it flows to — presented as an interactive lineage graph. On top of that, DataZhagu ships a metadata asset catalog, a data quality engine, an AI assistant and an MCP server, turning lineage from "a picture" into live data you can query, chat with, and plug into AI workflows.
 
 ### 1.1 What problems it solves
 
-| Scenario | Without lineage | With Esther |
+| Scenario | Without lineage | With DataZhagu |
 |----------|-----------------|-------------|
 | **Change impact analysis** | Changing a base column — no idea which downstream reports break | Select the column on the graph and see the entire downstream chain |
 | **Data governance** | Relationships between tables/views/procedures buried in thousands of lines of SQL | Automatic parsing builds the full lineage graph |

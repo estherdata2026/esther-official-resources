@@ -1,7 +1,7 @@
 # 7. AI 助手与 MCP
 
 
-Esther 内置 **AI 智能体助手**（付费模块）与 **MCP Server**，让"问数据"和"在 AI 工具里用血缘"成为可能。
+DataZhagu 内置 **AI 智能体助手**（付费模块）与 **MCP Server**，让"问数据"和"在 AI 工具里用血缘"成为可能。
 
 ### 7.1 前置：接入大模型（模型接入）
 
@@ -35,7 +35,7 @@ AI 问答依赖 chat 模型端点，首次使用前需配置：
 
 ### 7.4 MCP Server：让 AI 客户端直连
 
-Esther 内置 MCP（Model Context Protocol）服务器，端点为 `http://<host>:8000/api/mcp`（streamable HTTP）。任何支持 streamable HTTP 的 MCP 客户端（Claude Code、Cursor 等）均可接入。
+DataZhagu 内置 MCP（Model Context Protocol）服务器，端点为 `http://<host>:8000/api/mcp`（streamable HTTP）。任何支持 streamable HTTP 的 MCP 客户端（Claude Code、Cursor 等）均可接入。
 
 > MCP 是平台的**可选增强层**：MCP 服务挂载在 `/api/mcp`，相关依赖缺失或挂载失败时仅记录日志并跳过，不会阻断主服务与其他功能。
 

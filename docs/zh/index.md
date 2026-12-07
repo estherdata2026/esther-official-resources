@@ -1,7 +1,7 @@
-# Esther 产品说明书
+# DataZhagu 产品说明书
 
 
-**Esther · 数据血缘与数据智能平台 | The Wise Guardian of Your Data**
+**DataZhagu™ · 数据血缘与数据智能平台 | The Wise Guardian of Your Data**
 
 | | |
 |------|------|

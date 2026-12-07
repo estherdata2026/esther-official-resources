@@ -5,7 +5,7 @@
 A: Mixed-dialect scripts can be misdetected — specify the dialect manually. Confirm available dialects via `GET /api/dialects`.
 
 **Q: Can dynamic SQL (`EXECUTE IMMEDIATE` / `sp_executesql`) be analyzed?**
-A: SQL assembled at runtime cannot be expanded statically. Esther detects it, emits a `DYNAMIC_SQL` warning and marks affected nodes at 30% confidence — nothing is silently dropped.
+A: SQL assembled at runtime cannot be expanded statically. DataZhagu detects it, emits a `DYNAMIC_SQL` warning and marks affected nodes at 30% confidence — nothing is silently dropped.
 
 **Q: My analysis-page results disappeared after refresh.**
 A: The analysis page is an ad-hoc sandbox and does not persist. Use extraction pipelines for long-lived, cross-object lineage (Chapter 5).

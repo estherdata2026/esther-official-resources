@@ -3,7 +3,7 @@
 
 ### 4.1 什么是列级血缘
 
-给定一段 SQL，Esther 提取出"**哪个列的数据流向了哪个列**"以及"**中间发生了什么**"。例如：
+给定一段 SQL，DataZhagu 提取出"**哪个列的数据流向了哪个列**"以及"**中间发生了什么**"。例如：
 
 ```sql
 INSERT INTO report (id, total)
@@ -11,7 +11,7 @@ SELECT order_id, price * qty
 FROM orders;
 ```
 
-Esther 生成如下血缘：
+DataZhagu 生成如下血缘：
 
 ```text
 ┌──────────────┐                     ┌──────────────┐
@@ -43,7 +43,7 @@ Esther 生成如下血缘：
 
 ### 4.3 支持的 SQL 方言
 
-Esther 支持 **30 种** SQL 方言。常用别名（如 `pg`、`mysql`）也可作为方言标识传入。
+DataZhagu 支持 **30 种** SQL 方言。常用别名（如 `pg`、`mysql`）也可作为方言标识传入。
 
 **国际主流数据库**
 
@@ -85,7 +85,7 @@ Esther 支持 **30 种** SQL 方言。常用别名（如 `pg`、`mysql`）也可
 | OceanBase（Oracle 模式） | `oceanbase_oracle` | |
 | GaussDB | `gaussdb` | |
 
-**方言自动检测**：方言选择"自动检测"（或传 `auto`）时，Esther 先按 SQL 关键词指纹缩小候选，再尝试逐个解析、以"解析错误最少者"当选。对混合来源的历史 SQL 脚本尤其有用。
+**方言自动检测**：方言选择"自动检测"（或传 `auto`）时，DataZhagu 先按 SQL 关键词指纹缩小候选，再尝试逐个解析、以"解析错误最少者"当选。对混合来源的历史 SQL 脚本尤其有用。
 
 > 各版本实际可用方言以产品内方言下拉框或 `GET /api/dialects` 接口返回为准。
 
@@ -114,7 +114,7 @@ Esther 支持 **30 种** SQL 方言。常用别名（如 `pg`、`mysql`）也可
 - 支持 Oracle PL/SQL（匿名块、命名过程、包）、PostgreSQL PL/pgSQL、SQL Server T-SQL（含 `GO` 批处理）、MySQL 存储过程
 - 追踪**局部变量**赋值流转、**游标**（`DECLARE` / `FETCH INTO`）、`IF / LOOP / FOR` 控制流中的 DML
 - **跨过程调用**：`CALL proc_b(...)` 的数据流会接续传递
-- **动态 SQL 检测**：`EXECUTE IMMEDIATE`、`sp_executesql`、`PREPARE` 等动态构造的 SQL 无法静态展开，Esther 会给出 `DYNAMIC_SQL` 警告并将相关节点置信度标记为 0.3
+- **动态 SQL 检测**：`EXECUTE IMMEDIATE`、`sp_executesql`、`PREPARE` 等动态构造的 SQL 无法静态展开，DataZhagu 会给出 `DYNAMIC_SQL` 警告并将相关节点置信度标记为 0.3
 
 **触发器**
 
@@ -247,7 +247,7 @@ Esther 支持 **30 种** SQL 方言。常用别名（如 `pg`、`mysql`）也可
 
 ### 4.9 MyBatis ORM 血缘
 
-SQL 之外，Esther 还能直接解析 **MyBatis Mapper XML**，把 `<select>` / `<insert>` / `<update>` / `<delete>` 等映射语句中的 SQL 提取为列级血缘——Mapper 文件里的数据流转不再是黑盒。
+SQL 之外，DataZhagu 还能直接解析 **MyBatis Mapper XML**，把 `<select>` / `<insert>` / `<update>` / `<delete>` 等映射语句中的 SQL 提取为列级血缘——Mapper 文件里的数据流转不再是黑盒。
 
 **命令行入口**
 

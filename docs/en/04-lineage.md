@@ -3,7 +3,7 @@
 
 ### 4.1 What column-level lineage is
 
-Given a piece of SQL, Esther extracts *which column flows into which column* and *what happens along the way*. For example:
+Given a piece of SQL, DataZhagu extracts *which column flows into which column* and *what happens along the way*. For example:
 
 ```sql
 INSERT INTO report (id, total)
@@ -11,7 +11,7 @@ SELECT order_id, price * qty
 FROM orders;
 ```
 
-Esther produces:
+DataZhagu produces:
 
 ```text
 ┌──────────────┐                     ┌──────────────┐
@@ -43,7 +43,7 @@ All three share the same parsing engine and produce identical result structures.
 
 ### 4.3 Supported SQL dialects
 
-Esther supports **30** SQL dialects. Common aliases (e.g. `pg`, `mysql`) are accepted as dialect identifiers.
+DataZhagu supports **30** SQL dialects. Common aliases (e.g. `pg`, `mysql`) are accepted as dialect identifiers.
 
 **International databases**
 
@@ -85,7 +85,7 @@ Esther supports **30** SQL dialects. Common aliases (e.g. `pg`, `mysql`) are acc
 | OceanBase (Oracle mode) | `oceanbase_oracle` | |
 | GaussDB | `gaussdb` | |
 
-**Auto-detection**: with "Auto-detect" (or `auto`), Esther first narrows candidates by keyword fingerprints, then parses with each and elects the one with the fewest errors — handy for legacy SQL scripts of mixed origin.
+**Auto-detection**: with "Auto-detect" (or `auto`), DataZhagu first narrows candidates by keyword fingerprints, then parses with each and elects the one with the fewest errors — handy for legacy SQL scripts of mixed origin.
 
 > The authoritative list of dialects available in your build is the in-product dropdown or `GET /api/dialects`.
 
@@ -114,7 +114,7 @@ Esther supports **30** SQL dialects. Common aliases (e.g. `pg`, `mysql`) are acc
 - Oracle PL/SQL (anonymous blocks, named procedures, packages), PostgreSQL PL/pgSQL, SQL Server T-SQL (including `GO` batches), MySQL stored procedures
 - Tracks **local variables**, **cursors** (`DECLARE` / `FETCH INTO`), and DML inside `IF / LOOP / FOR` control flow
 - **Cross-procedure calls**: data flow through `CALL proc_b(...)` is threaded through
-- **Dynamic SQL detection**: `EXECUTE IMMEDIATE`, `sp_executesql`, `PREPARE` etc. cannot be statically expanded; Esther emits a `DYNAMIC_SQL` warning and marks affected nodes with confidence 0.3
+- **Dynamic SQL detection**: `EXECUTE IMMEDIATE`, `sp_executesql`, `PREPARE` etc. cannot be statically expanded; DataZhagu emits a `DYNAMIC_SQL` warning and marks affected nodes with confidence 0.3
 
 **Triggers**
 
@@ -247,7 +247,7 @@ Example `table_schemas` usage: [9.1](#91-analysis-endpoint).
 
 ### 4.9 MyBatis ORM lineage
 
-Beyond SQL, Esther parses **MyBatis Mapper XML** directly, extracting the SQL inside `<select>` / `<insert>` / `<update>` / `<delete>` mapping statements into column-level lineage — data flow hidden inside mapper files is no longer a black box.
+Beyond SQL, DataZhagu parses **MyBatis Mapper XML** directly, extracting the SQL inside `<select>` / `<insert>` / `<update>` / `<delete>` mapping statements into column-level lineage — data flow hidden inside mapper files is no longer a black box.
 
 **Command-line entry**
 

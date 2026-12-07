@@ -1,7 +1,7 @@
-# Esther Product Manual
+# DataZhagu Product Manual
 
 
-**Esther · Data Lineage & Data Intelligence Platform | The Wise Guardian of Your Data**
+**DataZhagu™ · Data Lineage & Data Intelligence Platform | The Wise Guardian of Your Data**
 
 | | |
 |------|------|

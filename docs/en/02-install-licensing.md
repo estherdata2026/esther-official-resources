@@ -1,7 +1,7 @@
 # 2. Installation & Licensing
 
 
-Esther ships in three SKUs: **Personal edition** (Windows single-machine package), **Business edition** (server deployment) and **OEM edition** (SDK-based custom distribution). The license flow is the same for all three: register → claim a trial coupon → submit the machine fingerprint in the console → download the license file `esther.lic`.
+DataZhagu ships in three SKUs: **Personal edition** (Windows single-machine package), **Business edition** (server deployment) and **OEM edition** (SDK-based custom distribution). The license flow is the same for all three: register → claim a trial coupon → submit the machine fingerprint in the console → download the license file `esther.lic`.
 
 ### 2.1 Personal edition: Windows single-machine package
 

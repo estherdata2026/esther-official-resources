@@ -10,4 +10,4 @@
 
 ---
 
-*Esther — The Wise Guardian of Your Data | 您的数据智慧管家*
+*DataZhagu — The Wise Guardian of Your Data | 您的数据智慧管家*
