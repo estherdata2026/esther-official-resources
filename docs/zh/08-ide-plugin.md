@@ -1,11 +1,11 @@
 # 8. IDE 插件使用指南
 
 
-**Shumai Toolkit** 是数麦官方的 IDE 插件，提供 **VS Code** 与 **JetBrains**（IntelliJ IDEA / PyCharm 等，2021.3+）两个版本：在编辑器里直接分析 SQL 与 ETL 作业文件，生成列级血缘图并导出 CSV，无需切换到数麦主界面。两个版本功能完全对齐，共用同一套血缘图界面；本章以 VS Code 版为例描述安装与设置。
+**DataZhagu Toolkit** 是 DataZhagu 官方的 IDE 插件，提供 **VS Code** 与 **JetBrains**（IntelliJ IDEA / PyCharm 等，2021.3+）两个版本：在编辑器里直接分析 SQL 与 ETL 作业文件，生成列级血缘图并导出 CSV，无需切换到 DataZhagu 主界面。两个版本功能完全对齐，共用同一套血缘图界面；本章以 VS Code 版为例描述安装与设置。
 
 ### 8.1 设计形态：连接器模式
 
-- 插件本身**不包含分析引擎代码**，只是一个"连接器"——所有血缘计算都在它连接的数麦引擎上完成；
+- 插件本身**不包含分析引擎代码**，只是一个"连接器"——所有血缘计算都在它连接的 DataZhagu 引擎上完成；
 - 插件在各 IDE 插件市场**自由下载**（JetBrains 版随发版提供 zip 包），免费、不含任何授权逻辑；
 - 授权门禁全部在**引擎侧**执行：插件把引擎返回的拒绝原因与引导文案如实呈现，不会静默失败；
 - 插件与引擎全程本机 / 内网通信：不含遥测上报、不自动检查更新，SQL 与元数据不出你的电脑。
@@ -14,13 +14,13 @@
 
 **VS Code 版**
 
-- 在 VS Code 扩展市场搜索 **Shumai Toolkit**（发布者：shumai）一键安装；
+- 在 VS Code 扩展市场搜索 **DataZhagu Toolkit**（发布者：shumai）一键安装；
 - 要求 VS Code ≥ 1.80；
-- 也可使用随数麦发版提供的 VSIX 安装包手动安装（见官网控制台下载页）。
+- 也可使用随 DataZhagu 发版提供的 VSIX 安装包手动安装（见官网控制台下载页）。
 
 **JetBrains 版（IntelliJ IDEA / PyCharm 等）**
 
-- 发行包为 zip（`Shumai Toolkit-<版本>.zip`），随数麦发版提供（见官网控制台下载页）；
+- 发行包为 zip，随 DataZhagu 发版提供（见官网控制台下载页）；
 - `Settings → Plugins → ⚙ → Install Plugin from Disk…` 选择 zip 后重启 IDE；
 - 要求 JetBrains IDE ≥ 2021.3。
 
@@ -30,8 +30,8 @@
 
 | 模式 | 适用场景 | 配置方式 |
 |------|----------|----------|
-| **单机模式**（local） | 本机已安装数麦桌面版（个人尊享版或以上） | 设置引擎程序路径 `shumai.engine.executablePath`（esther-server.exe，推荐用命令「Shumai Toolkit: 选择引擎程序」弹窗选择，留空则自动探测常见安装位置）；插件自动拉起本机引擎，数据目录独立（`shumai.engine.dataDir`），用完可用「停止后台引擎」退出 |
-| **企业模式**（remote） | 企业内网已部署的数麦平台 | 填写服务地址 `shumai.engine.url`，并通过命令「Shumai Toolkit: 设置平台 API Token」保存管理员分配的 `estm_` Token |
+| **单机模式**（local） | 本机已安装 DataZhagu 桌面版（个人尊享版或以上） | 设置引擎程序路径 `shumai.engine.executablePath`（esther-server.exe，推荐用命令命令面板「选择引擎程序」，留空则自动探测常见安装位置）；插件自动拉起本机引擎，数据目录独立（`shumai.engine.dataDir`），用完可用「停止后台引擎」退出 |
+| **企业模式**（remote） | 企业内网已部署的 DataZhagu 平台 | 填写服务地址 `shumai.engine.url`，并通过命令「设置平台 API Token」保存管理员分配的 `estm_` Token |
 
 其他常用设置：
 
@@ -66,8 +66,8 @@
 ### 8.5 授权说明
 
 - 插件功能按**引擎 License 白名单动态显隐**：插件本身不判断授权，一切以引擎握手返回的能力为准；
-- IDE 插件属于**个人尊享版及以上档位**权益（企业版 / OEM 版同样包含，全模块试用券同样放行）；
+- IDE 插件属于**个人尊享版及以上档位**权益（企业版 / OEM 版同样包含，通用试用券同样放行）；
 - 未授权时引擎会返回明确的引导文案（升级档位 / 导入授权），插件原样透传并按需附「查看升级选项」等按钮（定价页链接由 `shumai.links.pricing` 配置，默认留空不显示）；
-- 提示"未找到数麦引擎"：请先安装数麦桌面版，并在插件设置「引擎路径」中指定 esther-server.exe 的位置。
+- 提示"未找到 DataZhagu 引擎"：请先安装 DataZhagu 桌面版，并在插件设置「引擎路径」中指定 esther-server.exe 的位置。
 
 ---

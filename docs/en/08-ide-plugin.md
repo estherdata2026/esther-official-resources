@@ -1,11 +1,11 @@
 # 8. IDE Plugin Guide
 
 
-**Shumai Toolkit** is the official Shumai IDE plugin, available for **VS Code** and **JetBrains** IDEs (IntelliJ IDEA / PyCharm etc., 2021.3+): analyze SQL and ETL job files right in the editor, generate column-level lineage graphs and export them as CSV — without switching to the Shumai web UI. Both editions are fully aligned and share the same lineage graph UI; this chapter uses the VS Code edition to describe installation and settings.
+**DataZhagu Toolkit** is the official DataZhagu IDE plugin, available for **VS Code** and **JetBrains** IDEs (IntelliJ IDEA / PyCharm etc., 2021.3+): analyze SQL and ETL job files right in the editor, generate column-level lineage graphs and export them as CSV — without switching to the DataZhagu web UI. Both editions are fully aligned and share the same lineage graph UI; this chapter uses the VS Code edition to describe installation and settings.
 
 ### 8.1 Design: connector mode
 
-- The plugin **contains no analysis engine code** — it is a pure connector: all lineage computation happens in the Shumai engine it connects to;
+- The plugin **contains no analysis engine code** — it is a pure connector: all lineage computation happens in the DataZhagu engine it connects to;
 - The plugins are **free downloads** from their respective IDE marketplaces (the JetBrains edition ships as a zip with each release), with no license logic inside;
 - All authorization gates live on the **engine side**: the plugin faithfully presents the engine's rejection reasons and guidance instead of failing silently;
 - Plugin ↔ engine traffic stays on your machine / intranet: no telemetry, no automatic update checks — SQL and metadata never leave your computer.
@@ -14,13 +14,13 @@
 
 **VS Code edition**
 
-- Search for **Shumai Toolkit** (publisher: shumai) in the VS Code extension marketplace and install with one click;
+- Search for **DataZhagu Toolkit** (publisher: shumai) in the VS Code extension marketplace and install with one click;
 - Requires VS Code ≥ 1.80;
-- A VSIX package is also published with each Shumai release for manual installation (see the download page in the console on our website).
+- A VSIX package is also published with each DataZhagu release for manual installation (see the download page in the console on our website).
 
 **JetBrains edition (IntelliJ IDEA / PyCharm etc.)**
 
-- The distribution package is a zip (`Shumai Toolkit-<version>.zip`), published with each Shumai release (see the download page in the console on our website);
+- The distribution package is a zip a zip bundle published with each DataZhagu release (see the download page in the console on our website);
 - Install via `Settings → Plugins → ⚙ → Install Plugin from Disk…`, then restart the IDE;
 - Requires a JetBrains IDE ≥ 2021.3.
 
@@ -30,8 +30,8 @@ Two connection modes are supported (setting `shumai.engine.mode`, default `auto`
 
 | Mode | For | Configuration |
 |------|-----|---------------|
-| **Local** | Shumai desktop installed on this machine (personal_plus edition or above) | Set the engine path `shumai.engine.executablePath` (esther-server.exe; recommended: use the "Shumai Toolkit: Select Engine Program" command to browse — leaving it empty triggers auto-detection of common install locations). The plugin spawns the engine with an isolated data directory (`shumai.engine.dataDir`) and can stop it with "Stop Background Engine" |
-| **Remote** | A Shumai server deployed on your intranet | Set the server URL `shumai.engine.url` and store the `estm_` API token assigned by your admin via "Shumai Toolkit: Set Platform API Token" |
+| **Local** | DataZhagu desktop installed on this machine (personal_plus edition or above) | Set the engine path `shumai.engine.executablePath` (esther-server.exe; recommended: use the "Select Engine Program" command to browse — leaving it empty triggers auto-detection of common install locations). The plugin spawns the engine with an isolated data directory (`shumai.engine.dataDir`) and can stop it with "Stop Background Engine" |
+| **Remote** | A DataZhagu server deployed on your intranet | Set the server URL `shumai.engine.url` and store the `estm_` API token assigned by your admin via "Set Platform API Token" |
 
 Other settings:
 
@@ -66,8 +66,8 @@ Other settings:
 ### 8.5 Licensing
 
 - Plugin features show or hide **dynamically according to the engine's license whitelist**: the plugin never judges the license itself — the engine's handshake response is the single source of truth;
-- The IDE plugin is an entitlement of the **personal_plus edition and above** (business / OEM editions include it as well; all-modules trial licenses unlock it too);
+- The IDE plugin is an entitlement of the **personal_plus edition and above** (business / OEM editions include it as well; universal trial licenses unlock it too);
 - When not entitled, the engine returns explicit guidance (upgrade your edition / import a license) and the plugin presents it verbatim, with optional buttons such as "View upgrade options" (the pricing link comes from `shumai.links.pricing`; empty by default, which hides the button);
-- Seeing "Shumai engine not found"? Install the Shumai desktop edition first, then point the plugin setting "Engine path" to esther-server.exe.
+- Seeing "DataZhagu engine not found"? Install the DataZhagu desktop edition first, then point the plugin setting "Engine path" to esther-server.exe.
 
 ---

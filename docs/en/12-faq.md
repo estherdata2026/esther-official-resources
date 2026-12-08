@@ -31,7 +31,7 @@ The most common questions from our website visitors. For anything else, visit [s
 
 **Q: How do I get a trial license?**
 
-Register on our website [shumai-data.com](https://shumai-data.com) to receive an all-modules trial coupon. The license is issued automatically and can be downloaded from the console.
+Register on our website [shumai-data.com](https://shumai-data.com) to receive a universal trial coupon (works with every edition). Redeem it at checkout — the license is issued automatically and can be downloaded from the console.
 
 **Q: How long does a bank-transfer order take to take effect?**
 

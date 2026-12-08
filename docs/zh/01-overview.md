@@ -28,7 +28,7 @@
 - 存储过程深度解析：PL/SQL、PL/pgSQL、T-SQL、MySQL 存储过程，含变量、游标、控制流、触发器
 - ETL 工具作业血缘：Kettle、SSIS、DataX、Informatica PowerCenter、dbt 作业文件直接解析为列级血缘
 - ORM 血缘：MyBatis Mapper XML 直接解析为列级血缘（`esther-cli orm analyze`）
-- IDE 插件：官方插件 **Shumai Toolkit**（VS Code / JetBrains 双版本），连接本机 / 内网引擎即可在编辑器中分析血缘（见第 8 章）
+- IDE 插件：官方插件 **DataZhagu Toolkit**（VS Code / JetBrains 双版本），连接本机 / 内网引擎即可在编辑器中分析血缘（见第 8 章）
 - AI 智能体助手：智能问答与血缘诊断，支持接入自定义大模型端点（OpenAI 兼容接口、DeepSeek、通义千问等）
 - 内置 MCP Server：Claude Desktop、Cursor 等 AI 客户端可通过 MCP 直连查询血缘，支持访问令牌管理
 - 数据质量引擎：质量规则绑定资产、定时调度、异步执行、Webhook 告警，支持行级采样与参考数据集核查
