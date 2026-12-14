@@ -68,6 +68,7 @@ For example, add this to Claude Code's MCP settings:
 | `search_glossary` | Business glossary search |
 | `query_sql` | Restricted queries over the platform's own data |
 | `list_dialects` | List supported SQL dialects |
+| `analyze_sql` | On-demand column-level lineage analysis of a submitted SQL snippet (same gating as the analyze API; returns nodes / edges / warnings) |
 
 > Security & gating: MCP queries only touch the platform's own data (assets / lineage / quality / glossary) and never connect directly to your registered data source databases; every tool call (including failures) is audit-logged; MCP is gated by the license feature `assistant`.
 

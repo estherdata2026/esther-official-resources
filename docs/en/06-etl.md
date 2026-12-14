@@ -19,7 +19,7 @@ Beyond SQL, DataZhagu parses job files from mainstream ETL tools directly and pr
 
 ### 6.2 How to use (Web UI)
 
-1. Open the **Data Lineage** page in **ETL mode** (the menu offers a direct entry, or visit `/lineage?mode=etl`).
+1. Open the **SQL Lineage** page in **ETL mode** (the menu offers a direct entry, or visit `/lineage?mode=etl`).
 2. Pick the ETL tool (auto-detect by default), then **upload a file** or **paste the content**.
 3. Click **Analyze ETL**.
 4. Review the results:

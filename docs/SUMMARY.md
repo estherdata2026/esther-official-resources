@@ -1,4 +1,4 @@
-# 数脉 · 产品文档
+# DataZhagu™ · 产品文档
 
 - [中文](zh/index.md)
   - [1. 产品概述](zh/01-overview.md)

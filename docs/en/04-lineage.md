@@ -33,7 +33,7 @@ Table-level lineage (table → table) is derived automatically by grouping colum
 
 | | Web UI analysis page | REST API | CLI |
 |---|---|---|---|
-| **Entry** | "Data Lineage" nav item | `POST /api/analyze` | `esther-cli.exe analyze` |
+| **Entry** | "SQL Lineage" nav item | `POST /api/analyze` | `esther-cli.exe analyze` |
 | **Best for** | Interactive exploration | Integration, batch calls | Scripting, CI, offline analysis |
 | **Input** | SQL text + dialect | SQL + dialect + optional schemas | SQL text or a `.sql` file |
 | **Output** | Interactive graph + data table + JSON | JSON (same as the UI's JSON tab) | JSON or terminal tables |

@@ -33,7 +33,7 @@ DataZhagu 生成如下血缘：
 
 | | Web UI 分析页 | REST API | CLI |
 |---|---|---|---|
-| **入口** | 导航"数据血缘" | `POST /api/analyze` | `esther-cli.exe analyze` |
+| **入口** | 导航"SQL血缘" | `POST /api/analyze` | `esther-cli.exe analyze` |
 | **适合** | 交互式探索、看图 | 与自有系统集成、批量调用 | 脚本化、CI、离线分析 |
 | **输入** | SQL 文本 + 方言 | SQL + 方言 + 可选表结构 | SQL 文本或 `.sql` 文件 |
 | **输出** | 交互式图谱 + 数据表 + JSON | JSON（同 UI 的 JSON 标签页） | JSON 或命令行表格 |

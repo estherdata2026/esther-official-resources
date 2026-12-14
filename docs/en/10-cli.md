@@ -72,7 +72,22 @@ esther-cli.exe orm analyze -f UserMapper.xml --statement getUser --statement get
 
 The table output starts with a **statement overview** (statement_id / kind / database_id / confidence / dialect & tags), followed by nodes / edges / warnings. The lineage result is isomorphic to SQL lineage — see [4.9](#49-mybatis-orm-lineage); unauthorized use fails fast with guidance (exit code 3).
 
-### 10.4 Other commands
+### 10.4 Entry-to-endpoint lineage (orm entry)
+
+Bridges the Java source tree and mapper XML files into one end-to-end chain: HTTP endpoint → Controller input → mapper statement parameters → statement container → output columns → response fields.
+
+```bash
+esther-cli.exe orm entry --source src/main/java --mappers src/main/resources/mapper --dialect mysql
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `--source / -S` | Java source tree root directory (**required**, scanned recursively for Controllers / Services) |
+| `--mappers / -m` | Mapper XML directory (**required**, collected recursively) |
+| `--dialect / -d` | Dialect for statement SQL, default `mysql` |
+| `--format` | `json` or `table` (default); the table output starts with an endpoint overview (endpoint / linked / input params / response fields) and coverage stats |
+
+### 10.5 Other commands
 
 ```bash
 esther-cli.exe dialects list        # List all dialects and aliases
@@ -81,9 +96,14 @@ esther-cli.exe project list         # List projects
 esther-cli.exe project export myprj # Export all analyses in a project as JSON
 esther-cli.exe license status       # Show license status
 esther-cli.exe license fingerprint  # Print the machine fingerprint
+esther-cli.exe license unbind       # Unbind this machine's license and export a revoke voucher (for migration, see below)
+esther-cli.exe license epkg a.epkg  # Import dialect extension packages (.epkg, multiple allowed)
 ```
 
-### 10.5 Exit codes
+- **`license unbind` (migration unbind)**: voids the local license and produces a revoke voucher JSON (`--out` also writes it to a file). The local `esther.lic` becomes invalid immediately; sign in to **My Licenses** in the web console and upload the voucher to complete the migration loop before activating on a new machine. Add `--yes` to skip the interactive confirmation in scripts / automation.
+- **`license epkg`**: imports dialect extension packages bound to this machine's fingerprint (decrypt → verify signature → version negotiation → whitelist check; persisted to `data/epkg` only after all checks pass). Failures are reported per file. See [2.4](02-install-licensing.md#24-licensing).
+
+### 10.6 Exit codes
 
 | Code | Meaning |
 |------|---------|

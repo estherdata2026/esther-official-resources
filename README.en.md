@@ -1,10 +1,10 @@
-# Esther · SQL Data Lineage Analysis Platform
+# DataZhagu™ · SQL Data Lineage Analysis Platform
 
 **English** | [简体中文](README.md)
 
 **The Wise Guardian of Your Data**
 
-**Esther** is an enterprise SQL data lineage analysis platform. It extracts **column-level** data flow relationships directly from SQL text, supports 30 SQL dialects (including Chinese domestic databases such as Dameng, Kingbase, OceanBase and GaussDB), and provides an interactive lineage graph with direction/depth/type-filter/endpoint lineage queries, upstream tracing and downstream impact analysis. It can also parse job files from ETL tools such as **Kettle, SSIS, DataX, Informatica and dbt**, and ships with an AI assistant, a built-in MCP server and a data quality engine.
+**DataZhagu™** is an enterprise SQL data lineage analysis platform. It extracts **column-level** data flow relationships directly from SQL text, supports 30 SQL dialects (including Chinese domestic databases such as Dameng, Kingbase, OceanBase and GaussDB), and provides an interactive lineage graph with direction/depth/type-filter/endpoint lineage queries, upstream tracing and downstream impact analysis. It can also parse job files from ETL tools such as **Kettle, SSIS, DataX, Informatica and dbt**, and ships with an AI assistant, a built-in MCP server and a data quality engine.
 
 ---
 
@@ -23,11 +23,11 @@
 | What | Link |
 |------|------|
 | 📦 Download the build | [GitHub Releases](https://github.com/estherdata2026/esther-official-resources/releases) · [Gitee releases](https://gitee.com/esther2026/esther-official-resources/releases) |
-| 📚 Product manual (Chinese) | [docs/product-manual.zh-CN.md](docs/product-manual.zh-CN.md) |
-| 📚 Product manual (English) | [docs/product-manual.en.md](docs/product-manual.en.md) |
+| 📚 Product manual (Chinese) | [docs/zh/index.md](docs/zh/index.md) |
+| 📚 Product manual (English) | [docs/en/index.md](docs/en/index.md) |
 | 🐛 Report a bug | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues) (please use an issue template) · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
 | 💡 Feature requests | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues) · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
-| 📮 Contact us | [estherdata@163.com](mailto:estherdata@163.com) (business / licensing) |
+| 📮 Contact us | [support@shumai-data.com](mailto:support@shumai-data.com) (business / licensing) |
 
 > **Note**: this repository distributes program builds and product documentation only. Product source code is not hosted here.
 
@@ -39,18 +39,19 @@ Deploy in four steps (Windows preview build):
 
 ```text
 1. Download the zip package from Releases and extract it anywhere
-2. Request a free license (3 months): run esther-cli.exe license fingerprint, email
-   the fingerprint to receive the esther.lic file, and place it in the program directory
+2. Get a trial license: register at shumai-data.com to receive a 30-day full-feature
+   trial coupon, run esther-cli.exe license fingerprint, submit the fingerprint in the
+   web console and download the esther.lic file into the program directory
 3. Double-click start_esther.bat to start the server
 4. Open http://localhost:8000 in your browser and sign in
 ```
 
-- A valid license is required to start the server; new users can apply for a **free 3-month license**. Licenses are machine-bound — request a new one when migrating to another server.
+- A valid license is required to start the server; every new registration comes with a **30-day full-feature universal trial coupon**. Licenses are machine-bound — contact the admin (support@shumai-data.com) to re-bind when migrating to another server.
 - On first startup an administrator account **admin** (initial password admin123) is created automatically — keep it safe after signing in.
 - On first visit to the lineage page, a demo SQL is analyzed automatically so you can see the lineage graph immediately.
 - To change the port, set the `ESTHER_PORT` environment variable and restart.
 
-See the [product manual](docs/product-manual.en.md) for full deployment, licensing and feature documentation.
+See the [product manual](docs/en/index.md) for full deployment, licensing and feature documentation.
 
 ---
 
@@ -76,8 +77,9 @@ esther-official-resources/
 ├── README.md                        # Home (Chinese)
 ├── README.en.md                     # Home (English)
 ├── docs/
-│   ├── product-manual.zh-CN.md      # Product manual (Chinese)
-│   └── product-manual.en.md         # Product manual (English)
+│   ├── zh/                          # Product manual (Chinese, 13 chapters)
+│   ├── en/                          # Product manual (English, 13 chapters)
+│   └── SUMMARY.md                   # Chapter index
 └── .github/
     └── ISSUE_TEMPLATE/              # Bug report / feedback templates
 ```
@@ -87,8 +89,8 @@ esther-official-resources/
 ## Support & Feedback
 
 - For bugs, please open an issue on [GitHub](https://github.com/estherdata2026/esther-official-resources/issues) or [Gitee](https://gitee.com/esther2026/esther-official-resources/issues) and include the **SQL text, dialect, expected vs. actual result** as prompted by the template.
-- For licensing & business inquiries, email 📮 [estherdata@163.com](mailto:estherdata@163.com), or leave a message via an issue.
+- For licensing & business inquiries, email 📮 [support@shumai-data.com](mailto:support@shumai-data.com), or leave a message via an issue.
 
 ---
 
-**Esther** — The Wise Guardian of Your Data | 您的数据智慧管家
+**DataZhagu™** — The Wise Guardian of Your Data | 您的数据智慧管家

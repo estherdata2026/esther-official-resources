@@ -14,6 +14,8 @@
 | **ETL job inventory / migration** | Hundreds of Kettle / SSIS jobs hide their logic inside the tool — nobody can see the whole picture | Upload the job files; transformation steps and column-level lineage on one graph |
 | **"Ask" the data / AI integration** | Clicking through menus to find every answer | Ask the AI assistant in natural language, or query lineage from Claude Code / Cursor via MCP |
 
+![Product main interface overview](assets/01-home-overview.png)
+
 ### 1.2 Usage modes
 
 - **Web UI** — paste SQL in the browser, get an interactive graph instantly

@@ -131,6 +131,15 @@ Node `type` is the node type (COLUMN / PARAMETER / VARIABLE / LITERAL …); edge
 | `GET /api/v1/projects`, `POST /api/v1/projects` | Project list / creation |
 | `GET /api/v1/auth/assets/{fqn}/children` | Child structure list of an asset |
 
-> ⚠️ `POST /api/analyze` has no authentication — use it on internal networks only; `/api/v1/*` requires a login token; `POST /api/v1/lineage/upload-batch` (batch lineage generation) requires a valid license.
+> ⚠️ The `/api/v1/*` endpoints require a login token; `POST /api/v1/lineage/upload-batch` (batch lineage generation) requires a valid license.
+
+### 9.6 Tier-gated endpoints
+
+Sections 9.1–9.5 are base modules, available on every tier. The endpoints below are tier-gated; unpurchased features are **physically trimmed** — the route does not exist (404), rather than returning 403:
+
+- **Personal Plus and above**: `/api/plugin/handshake` (IDE plugin handshake, see chapter 8);
+- **Business / OEM**: `/api/v1/data-quality` (data quality), `/api/v1/glossary` (business glossary), `/api/v1/insights`, `/api/v1/teams`, `/api/v1/feeds` / `/api/v1/activity`, `/api/v1/auth/policies` (access policies), `/api/v1/orm/analyze` (ORM lineage, incl. `/upload` and `/project`), `/api/v1/assistant` / `/api/v1/model-endpoints` / `/api/v1/diagnoses` (AI assistant, see chapter 7), `/api/v1/tokens` (MCP API token management, `estm_` tokens).
+
+> The complete endpoint list is authoritative in the Swagger UI (`/docs`).
 
 ---

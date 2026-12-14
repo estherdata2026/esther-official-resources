@@ -68,6 +68,7 @@ DataZhagu 内置 MCP（Model Context Protocol）服务器，端点为 `http://<h
 | `search_glossary` | 业务术语搜索 |
 | `query_sql` | 平台内数据的受限查询 |
 | `list_dialects` | 列出支持的 SQL 方言 |
+| `analyze_sql` | 对平台提交的 SQL 片段做即时血缘分析（同分析接口口径） |
 
 > 安全与门禁：MCP 查询只针对平台自身数据（资产 / 血缘 / 质量 / 术语），不会直连你添加的数据源数据库；每次工具调用（含失败）均记录审计日志；MCP 受 license `assistant` 特性门禁。
 

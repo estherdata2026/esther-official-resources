@@ -72,7 +72,22 @@ esther-cli.exe orm analyze -f UserMapper.xml --statement getUser --statement get
 
 table 输出先给出**语句概览**（statement_id / 类型 / database_id / 置信度 / 方言与标签），随后是节点 / 边 / 警告。血缘结果与 SQL 血缘同构，详见 [4.9](#49-mybatis-orm-血缘)；未授权时明确报错并引导（退出码 3）。
 
-### 10.4 其他命令
+### 10.4 入口层闭环血缘（orm entry）
+
+打通 Java 源码树与 mapper XML 的端到端链路：HTTP 端点 → Controller 入参 → mapper 语句参数 → 语句容器 → 输出列 → 响应字段。
+
+```bash
+esther-cli.exe orm entry --source src/main/java --mappers src/main/resources/mapper --dialect mysql
+```
+
+| 参数 | 说明 |
+|------|------|
+| `--source / -S` | Java 源码树根目录（必填，递归扫描 Controller / Service） |
+| `--mappers / -m` | mapper XML 目录（必填，递归收集） |
+| `--dialect / -d` | 语句 SQL 使用的方言，默认 `mysql` |
+| `--format` | `json` 或 `table`（默认）；table 输出先给端点概览（endpoint / linked / 入参 / 响应字段）与 coverage 统计 |
+
+### 10.5 其他命令
 
 ```bash
 esther-cli.exe dialects list        # 列出全部方言与别名
@@ -81,9 +96,14 @@ esther-cli.exe project list         # 项目列表
 esther-cli.exe project export myprj # 导出项目内全部分析结果为 JSON
 esther-cli.exe license status       # 查看授权状态
 esther-cli.exe license fingerprint  # 输出本机授权指纹
+esther-cli.exe license unbind       # 注销本机授权并导出注销凭证（换机用，见下）
+esther-cli.exe license epkg a.epkg  # 导入方言扩展包 .epkg（可多个）
 ```
 
-### 10.5 退出码
+- **`license unbind`（换机注销）**：注销本机授权并生成注销凭证 JSON（`--out` 可同时写入指定文件）。执行后本机 `esther.lic` 立即失效；需登录官网控制台「我的授权」上传注销凭证完成换机闭环，才能在新机器重新激活。脚本 / 自动化场景可加 `--yes` 跳过二次确认。
+- **`license epkg`**：导入与本机指纹绑定的方言扩展包（解密 → 验签 → 版本协商 → 白名单校验，全部通过才落盘 `data/epkg` 持久生效），失败时逐文件给出原因。见 [2.4](02-install-license.md#24-授权license)。
+
+### 10.6 退出码
 
 | 退出码 | 含义 |
 |--------|------|

@@ -131,6 +131,15 @@
 | `GET /api/v1/projects`、`POST /api/v1/projects` | 项目列表 / 创建 |
 | `GET /api/v1/auth/assets/{fqn}/children` | 资产下级结构列表 |
 
-> ⚠️ `POST /api/analyze` 未启用鉴权，请仅在内网使用；`/api/v1/*` 需要先登录换取 Token；`POST /api/v1/lineage/upload-batch`（批量生成血缘）需要有效授权。
+> ⚠️ `/api/v1/*` 系列接口需要先登录换取 Token；`POST /api/v1/lineage/upload-batch`（批量生成血缘）需要有效授权。
+
+### 9.6 按档位开放的接口
+
+以上 9.1–9.5 为基础模块（各档位均开放）。以下接口按档位分级；未购买功能为**物理裁剪**——对应路由不存在（404），而非返回 403：
+
+- **个人尊享版起**：`/api/plugin/handshake`（IDE 插件握手，见第 8 章）；
+- **企业版 / OEM**：`/api/v1/data-quality`（数据质量）、`/api/v1/glossary`（业务术语）、`/api/v1/insights`（洞察）、`/api/v1/teams`（团队）、`/api/v1/feeds` / `/api/v1/activity`（动态 / 活动）、`/api/v1/auth/policies`（访问策略）、`/api/v1/orm/analyze`（ORM 血缘，含 `/upload`、`/project`）、`/api/v1/assistant` / `/api/v1/model-endpoints` / `/api/v1/diagnoses`（AI 助手，见第 7 章）、`/api/v1/tokens`（MCP API Token 管理，`estm_` Token）。
+
+> 完整接口清单以 Swagger UI（`/docs`）为准。
 
 ---

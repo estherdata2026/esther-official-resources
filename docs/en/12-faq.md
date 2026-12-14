@@ -19,7 +19,6 @@ A: Auto-detection over a whole package is prone to misjudgment, which would sile
 |------------|---------|
 | Traversal depth | No hard cap (runs to full depth by default); for very large graphs, narrow the view with type filters / endpoint tracing |
 | Auto-layout layers | At most 12 layers per graph; for very large graphs, browse per asset |
-| `POST /api/analyze` unauthenticated | Keep it on internal networks |
 | GOTO static uncertainty | DML skipped by GOTO is flagged with `GOTO_UNCERTAINTY` and conservatively marked |
 | Antivirus false positives | Nuitka builds may trigger some antiviruses — allowlist the program |
 
@@ -31,7 +30,7 @@ The most common questions from our website visitors. For anything else, visit [s
 
 **Q: How do I get a trial license?**
 
-Register on our website [shumai-data.com](https://shumai-data.com) to receive a universal trial coupon (works with every edition). Redeem it at checkout — the license is issued automatically and can be downloaded from the console.
+Every registration on our website [shumai-data.com](https://shumai-data.com) comes with a **30-day full-feature universal trial coupon** (works with every tier). Redeem it at checkout — the license is issued automatically and can be downloaded from the console.
 
 **Q: How long does a bank-transfer order take to take effect?**
 
@@ -39,15 +38,19 @@ Our finance team verifies payment within 1 business day of receipt; the order th
 
 **Q: Can I get an invoice?**
 
-VAT general invoices are supported. You can request an invoice from the console after payment.
+Electronic VAT general invoices only (e-invoices). You can request an invoice from the console after payment; business entities must complete business certification first.
 
 **Q: What if I change computers?**
 
-Console → License Management → Reset device binding. Self-service resets are allowed twice per calendar month.
+In the old machine's DataZhagu app, open **Settings → Unbind this machine** to generate an unbind credential (valid for 10 minutes). Then sign in to the console, open **Licenses** → click **Unbind for New Machine** on the license card → paste the credential (or load it from the exported file) and submit. Once the slot is released, download the bundle again on the new machine and import it. Self-service migration is limited to 3 times per year with at least 30 days between two, and re-binding is free; the old machine's license becomes invalid immediately.
 
 **Q: Will I lose data when my license expires?**
 
 No. Expiration only disables paid features; local data is fully preserved and restored immediately upon renewal.
+
+**Q: Why do some API endpoints return 404?**
+
+On Personal / Personal Plus engines, modules not included in the tier are physically trimmed at build time — their routes simply do not exist (404, not 403). See [9.6](09-rest-api.md#96-tier-gated-endpoints) for the tier-gated endpoint list.
 
 **Q: Which deployment options are supported?**
 

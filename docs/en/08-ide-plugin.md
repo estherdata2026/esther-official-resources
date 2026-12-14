@@ -66,7 +66,7 @@ Other settings:
 ### 8.5 Licensing
 
 - Plugin features show or hide **dynamically according to the engine's license whitelist**: the plugin never judges the license itself — the engine's handshake response is the single source of truth;
-- The IDE plugin is an entitlement of the **personal_plus edition and above** (business / OEM editions include it as well; universal trial licenses unlock it too);
+- The IDE plugin is an entitlement of the **personal_plus edition and higher tiers** (business / OEM include it as well; the 30-day universal trial license unlocks it too);
 - When not entitled, the engine returns explicit guidance (upgrade your edition / import a license) and the plugin presents it verbatim, with optional buttons such as "View upgrade options" (the pricing link comes from `shumai.links.pricing`; empty by default, which hides the button);
 - Seeing "DataZhagu engine not found"? Install the DataZhagu desktop edition first, then point the plugin setting "Engine path" to esther-server.exe.
 
