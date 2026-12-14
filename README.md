@@ -18,15 +18,19 @@
 
 ---
 
+> 🌐 **在线体验与申请授权**：访问官网 **[shumai-data.com](https://shumai-data.com)** — 注册即领 30 天全功能通用试用券。
+
+---
+
 ## 仓库导航
 
 | 内容 | 链接 |
 |------|------|
+| 🌐 官网（在线试用 / 申请授权） | [shumai-data.com](https://shumai-data.com) |
 | 📦 下载安装包 | [GitHub Releases](https://github.com/estherdata2026/esther-official-resources/releases) · [Gitee 发行版](https://gitee.com/esther2026/esther-official-resources/releases) |
 | 📚 产品说明书（中文） | [docs/zh/index.md](docs/zh/index.md) |
 | 📚 产品说明书（英文） | [docs/en/index.md](docs/en/index.md) |
-| 🐛 提交 Bug 反馈 | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues)（请选择问题模板） · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
-| 💡 功能建议 | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues) · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
+| 🐛 提交 Bug 反馈 / 💡 功能建议 | 官网注册用户提交工单：[shumai-data.com](https://shumai-data.com) |
 | 📮 联系我们 | [support@shumai-data.com](mailto:support@shumai-data.com)（商务合作 / 授权咨询） |
 
 > **说明**：本仓库仅发布程序安装包与产品文档，产品源代码不在本仓库中。
@@ -35,23 +39,25 @@
 
 ## 快速上手
 
-四步即可完成部署（Windows 预览版）：
+以个人版 / 个人尊享版（Windows 安装包）为例，四步完成安装与激活：
 
 ```text
-1. 从 Releases 页面下载 zip 压缩包，解压到任意目录
-2. 申请试用授权：访问官网 shumai-data.com 注册即领 30 天全功能通用试用券，
-   运行 esther-cli.exe license fingerprint 获取本机指纹，在官网控制台提交指纹
-   并下载授权文件 esther.lic，放入程序目录
-3. 双击 start_esther.bat 启动服务
-4. 浏览器打开 http://localhost:8000，使用管理员账号登录
+1. 领取试用授权：访问官网 shumai-data.com 注册并登录控制台，在「我的卡券」
+   领取 30 天全功能通用试用券，到结算页 0 元下单，自动签发试用授权
+2. 下载安装：在控制台「安装包下载」下载对应档位的 Windows 安装包
+   （DataZhagu-setup-personal[-_plus]-<版本>.exe），双击安装后直接启动，
+   无需登录
+3. 提交指纹：首次启动会弹出「需要激活」引导，复制 64 位本机指纹，
+   到官网控制台「License 管理」粘贴指纹并下载授权包（.epkg_bundle，
+   仅本机可用）
+4. 导入授权：在程序「授权管理」页导入授权包，立即生效，无需重启
 ```
 
-- 启动需要有效授权；新用户注册即领 30 天全功能通用试用券（各档位通用），在官网控制台兑换开通试用；授权与机器绑定，换服务器 / 换机器请联系管理员 support@shumai-data.com 换绑。
-- 首次启动自动创建管理员账号 **admin**（初始密码 admin123），登录后请妥善保管。
-- 首次打开"数据血缘"页面时，系统会自动运行一段演示 SQL 并渲染血缘图谱，开箱即可体验。
-- 修改端口：设置环境变量 `ESTHER_PORT` 后重启。
+- 个人版 / 个人尊享版为单机单用户形态，启动即用。
+- 企业版为服务端部署（Python ≥ 3.10，`pip install esther` 后以 uvicorn 启动，浏览器访问 `http://<服务器IP>:8000`，初始账号 admin / admin123），用 `esther-cli license fingerprint` 获取指纹后按同样流程在官网控制台激活。
+- 授权与机器指纹绑定，一台授权绑一台机器；换机可在客户端「设置 → 注销本机授权」导出注销凭证，到官网控制台「注销换机」释放名额后重新激活（每年 3 次，两次间隔 30 天）。
 
-完整部署、授权与功能说明见[产品说明书](docs/zh/index.md)。
+完整部署、授权与功能说明见[产品说明书](docs/zh/index.md)（[安装与授权](docs/zh/02-install-license.md) · [快速上手](docs/zh/03-quick-start.md)）。
 
 ---
 
@@ -88,8 +94,9 @@ esther-official-resources/
 
 ## 支持与反馈
 
-- 使用问题与 Bug：请提交 Issue（[GitHub](https://github.com/estherdata2026/esther-official-resources/issues) / [Gitee](https://gitee.com/esther2026/esther-official-resources/issues)），并尽量填写**SQL 文本、方言、期望结果与实际结果**，以便快速定位。
-- 商务与授权咨询：欢迎联系 📮 [support@shumai-data.com](mailto:support@shumai-data.com)，或通过 Issue 留言。
+- 使用问题与 Bug、功能建议：请通过官网注册用户提交工单：[shumai-data.com](https://shumai-data.com)，反馈时尽量填写**SQL 文本、方言、期望结果与实际结果**，以便快速定位。
+- 商务与授权咨询：欢迎联系 📮 [support@shumai-data.com](mailto:support@shumai-data.com)。
+- 产品详情 / 在线试用 / 申请授权：请访问官网 [shumai-data.com](https://shumai-data.com)。
 
 ---
 

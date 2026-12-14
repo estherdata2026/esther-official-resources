@@ -18,15 +18,19 @@
 
 ---
 
+> 🌐 **Try online & apply for a license**: visit our website **[shumai-data.com](https://shumai-data.com)** — register to receive a 30-day full-feature trial coupon.
+
+---
+
 ## Repository Guide
 
 | What | Link |
 |------|------|
+| 🌐 Website (online trial / apply for a license) | [shumai-data.com](https://shumai-data.com) |
 | 📦 Download the build | [GitHub Releases](https://github.com/estherdata2026/esther-official-resources/releases) · [Gitee releases](https://gitee.com/esther2026/esther-official-resources/releases) |
 | 📚 Product manual (Chinese) | [docs/zh/index.md](docs/zh/index.md) |
 | 📚 Product manual (English) | [docs/en/index.md](docs/en/index.md) |
-| 🐛 Report a bug | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues) (please use an issue template) · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
-| 💡 Feature requests | [GitHub Issues](https://github.com/estherdata2026/esther-official-resources/issues) · [Gitee Issues](https://gitee.com/esther2026/esther-official-resources/issues) |
+| 🐛 Report a bug / 💡 Feature requests | Submit a ticket as a registered user at [shumai-data.com](https://shumai-data.com) |
 | 📮 Contact us | [support@shumai-data.com](mailto:support@shumai-data.com) (business / licensing) |
 
 > **Note**: this repository distributes program builds and product documentation only. Product source code is not hosted here.
@@ -35,23 +39,29 @@
 
 ## Quick Start
 
-Deploy in four steps (Windows preview build):
+Take the Personal / Personal Plus edition (Windows installer) as an example — install and activate in four steps:
 
 ```text
-1. Download the zip package from Releases and extract it anywhere
-2. Get a trial license: register at shumai-data.com to receive a 30-day full-feature
-   trial coupon, run esther-cli.exe license fingerprint, submit the fingerprint in the
-   web console and download the esther.lic file into the program directory
-3. Double-click start_esther.bat to start the server
-4. Open http://localhost:8000 in your browser and sign in
+1. Get a trial license: register at shumai-data.com and open the web console,
+   claim a 30-day full-feature universal trial coupon under "My Coupons",
+   then place a ¥0 order on the checkout page — the trial license is issued
+   automatically
+2. Download & install: download the Windows installer for your edition from
+   the console ("Downloads", DataZhagu-setup-personal[-_plus]-<version>.exe),
+   double-click to install and launch — no sign-in required
+3. Submit the fingerprint: on first launch an activation guide appears;
+   copy the 64-bit machine fingerprint, paste it in the console under
+   "License Management" and download the license bundle (.epkg_bundle,
+   bound to this machine only)
+4. Import the license: import the bundle on the "License Management" page
+   in the app — effective immediately, no restart needed
 ```
 
-- A valid license is required to start the server; every new registration comes with a **30-day full-feature universal trial coupon**. Licenses are machine-bound — contact the admin (support@shumai-data.com) to re-bind when migrating to another server.
-- On first startup an administrator account **admin** (initial password admin123) is created automatically — keep it safe after signing in.
-- On first visit to the lineage page, a demo SQL is analyzed automatically so you can see the lineage graph immediately.
-- To change the port, set the `ESTHER_PORT` environment variable and restart.
+- Personal / Personal Plus are single-user desktop editions: launch and go.
+- Enterprise edition is server-side: Python ≥ 3.10, `pip install esther`, start with uvicorn and open `http://<server-ip>:8000` (initial account admin / admin123). Use `esther-cli license fingerprint` on the server and activate through the same web-console flow.
+- Licenses are fingerprint-bound, one license per machine. To migrate, run "Unbind this license" in the client settings, upload the unbind credential in the console, then re-activate on the new machine (3 times per year, 30 days apart).
 
-See the [product manual](docs/en/index.md) for full deployment, licensing and feature documentation.
+See the [product manual](docs/en/index.md) for full deployment, licensing and feature documentation ([Install & Licensing](docs/en/02-install-licensing.md) · [Quick Start](docs/en/03-quick-start.md)).
 
 ---
 
@@ -88,8 +98,9 @@ esther-official-resources/
 
 ## Support & Feedback
 
-- For bugs, please open an issue on [GitHub](https://github.com/estherdata2026/esther-official-resources/issues) or [Gitee](https://gitee.com/esther2026/esther-official-resources/issues) and include the **SQL text, dialect, expected vs. actual result** as prompted by the template.
-- For licensing & business inquiries, email 📮 [support@shumai-data.com](mailto:support@shumai-data.com), or leave a message via an issue.
+- For bugs and feature requests, submit a ticket as a registered user at [shumai-data.com](https://shumai-data.com). Please include the **SQL text, dialect, expected vs. actual result** so we can locate the issue quickly.
+- For licensing & business inquiries, email 📮 [support@shumai-data.com](mailto:support@shumai-data.com).
+- Product details / online trial / license application: visit our website at [shumai-data.com](https://shumai-data.com).
 
 ---
 
