@@ -21,6 +21,6 @@ Using Personal / Personal Plus as the example (install and activate first — se
    - **JSON** tab: the raw result, identical to the API response
    - Warnings panel: click a warning to locate it in the SQL
 
-> Note: the analysis page is an ad-hoc sandbox — results are not persisted. For persistent lineage that supports cross-object tracing, use metadata extraction pipelines (see Chapter 5).
+> Note: analysis-page results are kept in the current user's temporary sandbox (each user keeps only their latest analysis; results do not enter the asset catalog or project statistics). For persistent lineage that supports cross-object tracing, use metadata extraction pipelines (see Chapter 5).
 
 ---

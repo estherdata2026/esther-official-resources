@@ -7,8 +7,8 @@ A: Mixed-dialect scripts can be misdetected — specify the dialect manually. Co
 **Q: Can dynamic SQL (`EXECUTE IMMEDIATE` / `sp_executesql`) be analyzed?**
 A: SQL assembled at runtime cannot be expanded statically. DataZhagu detects it, emits a `DYNAMIC_SQL` warning and marks affected nodes at 30% confidence — nothing is silently dropped.
 
-**Q: My analysis-page results disappeared after refresh.**
-A: The analysis page is an ad-hoc sandbox and does not persist. Use extraction pipelines for long-lived, cross-object lineage (Chapter 5).
+**Q: Are analysis-page results saved?**
+A: Analysis-page results are kept in the current user's temporary sandbox — each user keeps only their latest analysis, and a new analysis overwrites the previous one. They do not enter the asset catalog or project statistics. Use extraction pipelines for long-lived, cross-object lineage (Chapter 5).
 
 **Q: Why must a SQL package in an extraction pipeline declare a dialect?**
 A: Auto-detection over a whole package is prone to misjudgment, which would silently drop parses and assets. Script packages therefore require an explicit database type, double-checked at run time.

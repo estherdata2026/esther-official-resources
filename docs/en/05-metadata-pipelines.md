@@ -1,7 +1,6 @@
-# 5. Metadata Extraction Pipelines (Persistent Lineage)
+# 5. Persistent Lineage & Data Asset Management (Metadata Extraction Pipelines)
 
-
-Extraction pipelines bring external metadata and SQL scripts into the platform: **extracting metadata** builds the data asset catalog, **parsing lineage** writes into the graph database, with scheduled runs and diff-based merging.
+Lineage on the analysis page (Chapter 4) is kept in the current user's temporary sandbox (each user keeps only their latest analysis). This chapter covers the other path: **extraction pipelines** bring external metadata and SQL scripts into the platform persistently — **extracting metadata** builds the data asset catalog, **parsing lineage** writes into the graph database, with optional scheduling and diff-based merging. Then, under **data asset management**, you browse and trace that persistent lineage per asset and keep version records.
 
 ### 5.1 Two sources (combinable; at least one required)
 
@@ -62,5 +61,27 @@ Tables that appear in lineage but not in the asset catalog (possible typos, dyna
 - Assets are organized as **database → schema → object**; objects in script packages missing database/schema qualifiers are filed under the `default` namespace so the asset tree never breaks;
 - The **Structure** list on an asset's detail page shows its children (table → columns, schema → tables / views) for drill-down;
 - In the analysis page's metadata tree, **tables / views (incl. materialized views) / columns** support right-click lineage queries (downstream / upstream / both / endpoint tracing) — the same actions as the graph's right-click menu.
+
+### 5.9 Asset detail page: lineage by asset
+
+Lineage persisted by extraction pipelines is consumed **per asset**: open any data asset's detail page (asset catalog → click the object) and switch to the **Lineage** tab.
+
+- **Table / view / column assets**: the tab starts **from the asset itself** and automatically runs one **both-direction, full-depth** lineage query — all upstream sources on one side, all downstream targets on the other. The toolbar is identical to §4.6 (direction / endpoint tracing / type filters / `+` incremental expand / simplified lineage / reset), so you can keep switching upstream/downstream, focus a single column or run impact analysis on the graph (see [4.7](04-lineage.md#47-upstream--downstream-analysis-tracing-sources-assessing-impact)).
+- **Database / schema assets**: there is no single start point, so the whole database / schema graph is shown; above the node threshold (about 300) the full graph is not rendered — a **scale-summary card** (nodes / edges / view limit) is shown instead, guiding you to pick a table or view in the asset tree on the left, or right-click to explore layer by layer. These assets also offer **Export Excel** (two sheets: "Metadata" + "Lineage relations", covering the server's full result).
+- **Query scope**: the asset detail page scopes lineage by the asset's **data source (first FQN segment) / schema**, merging lineage parsed by **all pipelines** in that scope — repeated runs and multiple pipelines on the same data source combine into one graph, not a single run's snapshot.
+- **Where the data comes from**: only lineage persisted by extraction pipelines appears here; analysis-page sandbox results (each user keeps only their latest analysis) do not appear on asset detail pages and do not participate in cross-object tracing.
+- The asset detail page also has a **Schema** tab (table → columns, schema → tables / views drill-down), a **History** tab and a **Discussions** tab.
+
+![Asset detail page, Lineage tab: persistent lineage starting from that asset](assets/05-asset-lineage.png)
+
+### 5.10 Lineage snapshots & change history
+
+Whenever an extraction pipeline run produces **real changes**, lineage is versioned together with metadata:
+
+- **When it is created**: when a run's diff against the asset catalog is **non-empty** → a metadata snapshot is created → lineage is re-parsed → a **lineage snapshot** is created. Runs marked "No changes" create no new snapshot (lineage is still rebuilt from the latest result). Failed runs, or runs that only self-heal, produce no new version.
+- **What it records**: version number, pipeline & run, data source, the matching metadata snapshot, **node count · edge count**, summary and creator/time. The pipeline detail page's run history also lists each run's "lineage output: N nodes · M edges" (see [5.5](#55-run-history--logs)).
+- **How to view it**: lineage snapshot lists and details are available through the REST API (`GET /api/v1/lineage/snapshots`, `GET /api/v1/lineage/snapshots/{id}`, filterable by data source or pipeline — see [9.2](09-rest-api.md#92-lineage-query-endpoints-login-token-required)). The UI's **Version management** shows **metadata snapshots** and their diff comparison; lineage snapshots are recorded in that run's version info, and to compare lineage between two versions, open the lineage graph for each version from the asset detail page.
+
+> Version model in one line: a **metadata snapshot** records what the asset catalog looked like at the time (viewable and comparable in the UI); a **lineage snapshot** records the lineage scale (node / edge counts) parsed by the same run. The two are created as a pair, one-to-one.
 
 ---

@@ -11,8 +11,10 @@ English-locale screenshots live here (referenced by docs/en/*.md as assets/xxx.p
 | 02-downloads-page.png | Ch.2: Downloads page in the console |
 | 02-desktop-first-start.png | Ch.2: app interface after first start |
 | 02-license-fingerprint.png | Ch.2: copying the machine fingerprint in License Management |
-| 02-license-download.png | Ch.2: license bundle download dialog |
+| 02-license-download1.png | Ch.2: console License Management, download bundle on the license card (page) |
+| 02-license-download2.png | Ch.2: console License Management, download bundle dialog (machine fingerprint input) |
 | 02-activate-import.png | Ch.2: three-step bundle import guide |
+| 08-jb-install.png | Ch.8: JetBrains Install Plugin from Disk dialog with the downloaded zip selected |
 | 03-analyze-first-load.png | Ch.3: first-load auto demo |
 | 08-vscode-install.png | Ch.8: VS Code Extensions view "…" menu → "Install from VSIX…" with the package selected |
 | 08-vscode-installed.png | Ch.8: VS Code extension detail page after install — installed list on the left, quick start / commands / troubleshooting / support on the right |
@@ -26,3 +28,9 @@ English-locale screenshots live here (referenced by docs/en/*.md as assets/xxx.p
 | 08-jb-context-menu.png | Ch.8: JetBrains editor context menu, DataZhagu: Analyze This File highlighted at the bottom |
 | 08-jb-folder-menu.png | Ch.8: JetBrains Project view folder context menu, DataZhagu: Analyze Folder (Merge) highlighted at the bottom |
 | 08-graph-overview.png | Ch.8: VS Code side-panel lineage graph full view (top bar: dialect badge oracle + filename + search + table/column toggle + Customize/Reset/Export; middle: dept table → dept_json_v view with "View" badge in green) |
+| 04-hello-lineage.png | Ch.4 §4.1: minimal orders → report lineage example (order_id straight to id; price/qty via TRANSFORM into total) |
+| 04-card-badges.png | Ch.4 §4.5: card entries — PK/FK/P/D badges, confidence, 𝑓 expression badge (close-up) |
+| 04-edge-tooltip.png | Ch.4 §4.6: hovering an edge badge shows its expression tooltip, SQL editor highlights the matching fragment |
+| 04-filter-panel.png | Ch.4 §4.6: toolbar Custom type-filter panel expanded (table/column, node types, edge types, isolated nodes) |
+| 04-downstream-impact.png | Ch.4 §4.7: a column selected and Downstream clicked to show affected downstream lineage |
+| 05-asset-lineage.png | Ch.5 §5.9: asset detail page Lineage tab (persistent lineage from that asset) |
