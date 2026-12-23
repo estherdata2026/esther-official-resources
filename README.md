@@ -1,107 +1,142 @@
-# DataZhagu™ · SQL Data Lineage Analysis Platform
+# DataZhagu™ — Column-level SQL lineage, extracted from SQL text
 
-**English** | [简体中文](README.zh.md)
+[English](README.md) | [简体中文](README.zh.md)
 
-**The Wise Guardian of Your Data**
+[![Release](https://img.shields.io/github/v/release/shumai-data/datazhagu?label=release)](https://github.com/shumai-data/datazhagu/releases)
+[![License](https://img.shields.io/badge/license-commercial-blue)](#editions--licensing)
+[![Dialects](https://img.shields.io/badge/SQL%20dialects-30-informational)](#lineage-core)
+[![Platform](https://img.shields.io/badge/desktop-Windows-lightgrey)](#quick-start-desktop)
 
-**DataZhagu™** is an enterprise SQL data lineage analysis platform. It extracts **column-level** data flow relationships directly from SQL text, supports 30 SQL dialects (including Chinese domestic databases such as Dameng, Kingbase, OceanBase and GaussDB), and provides an interactive lineage graph with direction/depth/type-filter/endpoint lineage queries, upstream tracing and downstream impact analysis. It can also parse job files from ETL tools such as **Kettle, SSIS, DataX, Informatica and dbt**, and ships with an AI assistant, a built-in MCP server and a data quality engine.
+**Point it at your SQL, get column-level lineage in an interactive graph.** 30 SQL dialects — including Dameng, Kingbase, OceanBase and GaussDB — plus column-level lineage inside Kettle, SSIS, DataX, Informatica and dbt jobs, and inside PL/SQL, PL/pgSQL, T-SQL and MySQL procedures. Personal editions run entirely on your own machine: no SQL text is sent anywhere.
 
----
+![Downstream impact analysis](docs/en/assets/04-downstream-impact.png)
 
-## 🆕 What's New (v0.15)
+*Select one column, ask for downstream: direct edges, transform edges, subquery steps and the final reports — in one graph.*
 
-- **ETL tool lineage** — beyond SQL text: upload Kettle (.ktr/.kjb), SSIS (.dtsx), DataX (JSON), Informatica PowerCenter (XML) or dbt job files and get **column-level lineage inside ETL jobs** — which source tables flow through which transformation steps into which targets. Fully regression-tested against 355 real jobs from the official Kettle sample repository.
-- **AI assistant** — a built-in AI agent with pluggable model endpoints (OpenAI-compatible APIs, DeepSeek, Qwen, …) that answers questions about analysis results and performs **lineage diagnosis**, helping you quickly figure out why a column's lineage breaks.
-- **Built-in MCP server** — an MCP (Model Context Protocol) endpoint with token management, so AI clients such as Claude Desktop or Cursor can query column-level lineage directly through MCP and bring lineage into your AI workflow.
-- **Data quality engine** — built-in quality rules (accuracy, validity, …) bound to assets via policies, with scheduled runs, asynchronous execution and Webhook alerts; row-level sampling, reference dataset comparison and custom checks, compatible with 14+ dialects.
-- **Deep T-SQL enhancements** — a systematic overhaul for SQL Server procedures: all six EXEC forms, INSERT..EXEC, cursor lifecycles, TRY/CATCH, PIVOT/UNPIVOT, table-valued functions (TVF), SELECT INTO / temp tables and more now produce precise lineage.
-
----
-
-> 🌐 **Try online & apply for a license**: visit our website **[shumai-data.com](https://shumai-data.com)** — register to receive a 30-day full-feature trial coupon.
-
----
-
-## Repository Guide
-
-| What | Link |
-|------|------|
-| 🌐 Website (online trial / apply for a license) | [shumai-data.com](https://shumai-data.com) |
-| 📦 Download the build | [GitHub Releases](https://github.com/estherdata2026/esther-official-resources/releases) · [Gitee releases](https://gitee.com/esther2026/esther-official-resources/releases) |
-| 📚 Product manual (Chinese) | [docs/zh/index.md](docs/zh/index.md) |
-| 📚 Product manual (English) | [docs/en/index.md](docs/en/index.md) |
-| 🐛 Report a bug / 💡 Feature requests | Submit a ticket as a registered user at [shumai-data.com](https://shumai-data.com) |
-| 📮 Contact us | [support@shumai-data.com](mailto:support@shumai-data.com) (business / licensing) |
-
-> **Note**: this repository distributes program builds and product documentation only. Product source code is not hosted here.
+| Start here | |
+|---|---|
+| 🚀 **Free 30-day trial** | [shumai-data.com](https://shumai-data.com) — register, claim the trial coupon in the console, activate inside the app |
+| 📦 **Download** | [GitHub Releases](https://github.com/shumai-data/datazhagu/releases) · [Gitee releases](https://gitee.com/esther2026/esther-official-resources/releases) — running it requires a license; the trial is claimed at the step above |
+| 📚 **Documentation** | [English manual](docs/en/index.md) · [中文说明书](docs/zh/index.md) · [FAQ](docs/en/12-faq.md) |
+| 🐛 **Support & feedback** | [Open a ticket](https://shumai-data.com) from your account — reaches support directly |
+| 📮 **Business & licensing** | [support@shumai-data.com](mailto:support@shumai-data.com) |
 
 ---
 
-## Quick Start
+## Why column-level
 
-Take the Personal / Personal Plus edition (Windows installer) as an example — install and activate in four steps:
+Table-level lineage tells you that two tables are related. It cannot answer the two questions people actually ask: *which reports break if I drop this column*, and *why is this number wrong*. DataZhagu resolves each **source column** to each **target column**, keeps the transformation as an edge attribute, and traverses on the server side so depth is not limited by the browser.
+
+![Column-level edges](docs/en/assets/04-hello-lineage.png)
+
+*A derived column carries its expression as an edge — `price * qty` is visible on the edge itself, not lost inside the script.*
+
+---
+
+## Lineage core
+
+- **Column-level edges with 9 types** — direct, transform, aggregation, filter, join and more; each edge keeps its expression, so a derived column explains itself.
+- **30 SQL dialects, auto-detected** — MySQL, PostgreSQL, Oracle, SQL Server, Snowflake, H2 … plus Dameng, Kingbase, Oscar, HighGo, GBase, OceanBase and GaussDB.
+- **Deep procedural parsing** — PL/SQL, PL/pgSQL, T-SQL and MySQL: local variables, cursors, control flow (`IF`/`LOOP`), triggers (`NEW`/`OLD`), cross-procedure calls; T-SQL covers all six `EXEC` forms, `INSERT..EXEC`, `PIVOT`/`UNPIVOT`, TVFs, `SELECT INTO` and temp tables.
+- **ETL jobs, not just SQL** — Kettle (`.ktr`/`.kjb`), SSIS (`.dtsx`), DataX (JSON), Informatica PowerCenter (XML) and dbt; transformation steps and column lineage merged into a single graph. Regression-tested against all 355 jobs in the official Kettle sample repository.
+- **Server-side traversal** — query by direction, depth, edge type and endpoint: upstream tracing, downstream impact, "ultimate sources" and "final destinations", without loading the whole graph into the browser.
+- **Metadata pipelines** — two ingestion sources (live data-source connections and SQL script packages); diff-based merging adds, updates and removes assets so dropped tables leave no residue; run logs, error summaries and lineage snapshots per run.
+- **Data quality engine** — rules bound to assets by policy, scheduled runs, asynchronous execution, Webhook alerts, row-level sampling and reference-dataset comparison; 14+ dialects.
+- **AI assistant and MCP** — built-in Q&A and lineage diagnosis over your own OpenAI-compatible endpoint (DeepSeek, Qwen, …), plus an MCP server so Claude Desktop or Cursor can query lineage directly.
+- **Three surfaces** — Web UI with developer API docs, REST API with Swagger, and a CLI.
+
+---
+
+## Quick start (desktop)
+
+Windows installer, Personal / Personal Plus. Four steps, no sign-in to launch:
 
 ```text
-1. Get a trial license: register at shumai-data.com and open the web console,
-   claim a 30-day full-feature universal trial coupon under "My Coupons",
-   then place a ¥0 order on the checkout page — the trial license is issued
-   automatically
-2. Download & install: download the Windows installer for your edition from
-   the console ("Downloads", DataZhagu-setup-personal[-_plus]-<version>.exe),
-   double-click to install and launch — no sign-in required
-3. Submit the fingerprint: on first launch an activation guide appears;
-   copy the 64-bit machine fingerprint, paste it in the console under
-   "License Management" and download the license bundle (.epkg_bundle,
-   bound to this machine only)
-4. Import the license: import the bundle on the "License Management" page
-   in the app — effective immediately, no restart needed
+1. Trial license  register at shumai-data.com → console "My Coupons" → claim the
+                  30-day full-feature coupon → place the ¥0 order; the license
+                  is issued automatically
+2. Install        download DataZhagu-setup-personal[-_plus]-<version>.exe from
+                  the console → double-click, launch
+3. Fingerprint    the activation guide shows a 64-bit machine fingerprint; paste
+                  it in the console under "License Management" and download the
+                  bundle (.epkg_bundle, bound to that machine only)
+4. Import         import the bundle on the app's "License Management" page —
+                  effective immediately, no restart
 ```
 
-- Personal / Personal Plus are single-user desktop editions: launch and go.
-- Enterprise edition is server-side: Python ≥ 3.10, `pip install esther`, start with uvicorn and open `http://<server-ip>:8000` (initial account admin / admin123). Use `esther-cli license fingerprint` on the server and activate through the same web-console flow.
-- Licenses are fingerprint-bound, one license per machine. To migrate, run "Unbind this license" in the client settings, upload the unbind credential in the console, then re-activate on the new machine (3 times per year, 30 days apart).
+## Quick start (server)
 
-See the [product manual](docs/en/index.md) for full deployment, licensing and feature documentation ([Install & Licensing](docs/en/02-install-licensing.md) · [Quick Start](docs/en/03-quick-start.md)).
+```bash
+pip install esther                # Python >= 3.10
+uvicorn esther.main:app --host 0.0.0.0 --port 8000
+# open http://<server-ip>:8000 — initial account admin / admin123
+esther-cli license fingerprint    # activate through the same console flow
+```
 
----
-
-## Key Capabilities
-
-- **Column-level lineage** — field-level data flow tracking with 9 edge types: direct, transform, aggregation, filter, join and more.
-- **30 SQL dialects** — covers mainstream databases (MySQL, PostgreSQL, Oracle, SQL Server, Snowflake, H2, …) and Chinese domestic databases (Dameng, Kingbase, Oscar, HighGo, GBase, OceanBase, GaussDB, …), with automatic dialect detection.
-- **ETL job parsing** — direct parsing of five ETL tool formats (Kettle, SSIS, DataX, Informatica PowerCenter, dbt); transformation steps and column-level lineage merged into one graph.
-- **Interactive lineage queries** — server-side traversal by direction / depth / type filters / endpoint tracing; one-click table-level vs. column-level views; full-path highlighting on selection; a spreadsheet "Table" view with filtering, sorting, pagination and CSV export.
-- **Deep procedure parsing** — PL/SQL, PL/pgSQL, T-SQL and MySQL procedures, including local variables, cursors, control flow (IF/LOOP), triggers (NEW/OLD) and cross-procedure calls; T-SQL keeps getting deep enhancements.
-- **Metadata extraction pipelines** — dual sources (data source connections + SQL script packages); diff-based merging automatically adds, updates and removes assets (dropped source tables leave no residue); run logs, error summaries and lineage snapshots.
-- **Impact analysis** — graph-backed upstream tracing and downstream impact queries: find out which reports a column change would affect.
-- **Data quality engine** — quality rules bound to assets via policies, with scheduled runs, Webhook alerts, row-level sampling and reference dataset checks.
-- **AI assistant & MCP integration** — built-in AI Q&A / lineage diagnosis with pluggable models; a built-in MCP server for AI clients such as Claude and Cursor to query lineage directly.
-- **Three ways to use** — Web UI (with a built-in developer API docs portal), REST API (with Swagger docs) and command-line CLI.
+Full deployment, configuration and licensing: [Install & Licensing](docs/en/02-install-licensing.md) · [Quick Start](docs/en/03-quick-start.md) · [Configuration](docs/en/11-configuration.md).
 
 ---
 
-## Repository Layout
+## Editions & licensing
+
+| Edition | Shape | Notes |
+|---|---|---|
+| Personal / Personal Plus | Single-user desktop | Local only; launch and go |
+| Enterprise | Server deployment | `pip install esther`, Web UI + REST API |
+
+- Every license is **fingerprint-bound, one machine per license**. To move machines, export the unbind credential from the client, release the seat in the console, then activate on the new machine (3 times per year, 30 days apart).
+- The 30-day trial is full-feature; no credit card needed.
+
+**About this repository.** It distributes **release binaries and documentation only** — the product source code is not published here, and the binaries are **commercial software**, not open source. Redistribution of installers or license bundles requires written permission. Documentation in this repository may be quoted or linked with attribution; it may not be republished commercially. See [LICENSE](LICENSE) for the terms that apply here.
+
+---
+
+## Documentation map
+
+| # | Chapter | # | Chapter |
+|---|---|---|---|
+| 01 | [Overview](docs/en/01-overview.md) | 08 | [IDE plugins](docs/en/08-ide-plugin.md) |
+| 02 | [Install & licensing](docs/en/02-install-licensing.md) | 09 | [REST API](docs/en/09-rest-api.md) |
+| 03 | [Quick start](docs/en/03-quick-start.md) | 10 | [CLI](docs/en/10-cli.md) |
+| 04 | [Lineage](docs/en/04-lineage.md) | 11 | [Configuration](docs/en/11-configuration.md) |
+| 05 | [Metadata pipelines](docs/en/05-metadata-pipelines.md) | 12 | [FAQ](docs/en/12-faq.md) |
+| 06 | [ETL jobs](docs/en/06-etl.md) | 13 | [Support](docs/en/13-support.md) |
+| 07 | [AI & MCP](docs/en/07-ai-mcp.md) | | |
+
+<details>
+<summary><b>What's new in v0.15</b></summary>
+
+- **ETL tool lineage** — Kettle, SSIS, DataX, Informatica PowerCenter and dbt job files now produce column-level lineage inside the job, regression-tested against 355 real Kettle jobs.
+- **AI assistant** — pluggable model endpoints (OpenAI-compatible, DeepSeek, Qwen) for Q&A and lineage diagnosis.
+- **Built-in MCP server** — token-managed MCP endpoint so Claude Desktop or Cursor can query lineage directly.
+- **Data quality engine** — rules bound to assets by policy, scheduled runs, Webhook alerts, row-level sampling.
+- **Deep T-SQL enhancements** — six `EXEC` forms, `INSERT..EXEC`, cursor lifecycles, `TRY`/`CATCH`, `PIVOT`/`UNPIVOT`, TVFs, `SELECT INTO` and temp tables.
+
+</details>
+
+---
+
+## Repository layout
 
 ```text
-esther-official-resources/
+datazhagu/
 ├── README.md                        # Home (English)
 ├── README.zh.md                     # Home (Chinese)
-├── docs/
-│   ├── zh/                          # Product manual (Chinese, 13 chapters)
-│   ├── en/                          # Product manual (English, 13 chapters)
-│   └── SUMMARY.md                   # Chapter index
-└── .github/
-    └── ISSUE_TEMPLATE/              # Bug report / feedback templates
+├── LICENSE                          # Repository license and terms of use
+└── docs/
+    ├── en/                          # English manual, 13 chapters + screenshots
+    ├── zh/                          # Chinese manual, 13 chapters + screenshots
+    └── SUMMARY.md                   # Chapter index
 ```
 
 ---
 
-## Support & Feedback
+## Support
 
-- For bugs and feature requests, submit a ticket as a registered user at [shumai-data.com](https://shumai-data.com). Please include the **SQL text, dialect, expected vs. actual result** so we can locate the issue quickly.
-- For licensing & business inquiries, email 📮 [support@shumai-data.com](mailto:support@shumai-data.com).
-- Product details / online trial / license application: visit our website at [shumai-data.com](https://shumai-data.com).
+- **All product support — presales, demo, trial, licensing, pricing, bugs and feature requests**: submit a ticket from your account at [shumai-data.com](https://shumai-data.com). It reaches support directly, and a licensed account gets a faster response.
+- **When reporting a wrong lineage or a parse error**, please include the **SQL text, the dialect, and expected vs. actual result** — masked names are fine as long as the structure (tables, columns, statement shape) is intact, otherwise the case cannot be reproduced.
+- **Business, OEM and licensing**: [support@shumai-data.com](mailto:support@shumai-data.com).
 
 ---
 
-**DataZhagu™** — The Wise Guardian of Your Data | 您的数据智慧管家
+**DataZhagu™** — column-level lineage for people who have to answer "why is this number wrong".
