@@ -1,8 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: 📚 产品说明书 | Product Manual
-    url: https://github.com/estherdata2026/esther-official-resources/blob/main/docs/zh/index.md
-    about: 使用前请先阅读产品说明书（含常见问题）| Please read the manual (incl. FAQ) before opening an issue
-  - name: 🎫 提交工单 | Submit a Ticket
-    url: https://shumai-data.com
-    about: 官网注册用户可提交工单获得更快响应 | Registered users can submit support tickets for faster response

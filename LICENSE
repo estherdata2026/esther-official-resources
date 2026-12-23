@@ -1,28 +1,94 @@
-BSD 3-Clause License
+DataZhagu™ — Repository License and Terms of Use
 
-Copyright (c) 2026, esther2026
+Copyright (c) 2026 Shanghai Shumai Data Technology Co., Ltd. All rights reserved.
 
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
+--------------------------------------------------------------------------------
+1. WHAT THIS REPOSITORY CONTAINS
+--------------------------------------------------------------------------------
 
-1. Redistributions of source code must retain the above copyright notice, this
-   list of conditions and the following disclaimer.
+This repository publishes product documentation and release binaries for the
+DataZhagu data lineage platform (the "Product"). The source code of the Product
+is not published here.
 
-2. Redistributions in binary form must reproduce the above copyright notice,
-   this list of conditions and the following disclaimer in the documentation
-   and/or other materials provided with the distribution.
+--------------------------------------------------------------------------------
+2. THE PRODUCT IS LICENSED, NOT SOLD
+--------------------------------------------------------------------------------
 
-3. Neither the name of the copyright holder nor the names of its
-   contributors may be used to endorse or promote products derived from
-   this software without specific prior written permission.
+Use of the Product — including installers, server packages, the CLI, the desktop
+and web applications, and license bundles — is governed by the DataZhagu End User
+License Agreement accepted during installation or activation, and by the
+commercial terms agreed with Shanghai Shumai Data Technology Co., Ltd.
 
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Nothing in this repository grants any license to the Product beyond those terms.
+Trial licenses are issued for evaluation purposes only and expire at the end of
+the stated period.
+
+--------------------------------------------------------------------------------
+3. RESTRICTIONS
+--------------------------------------------------------------------------------
+
+Without prior written consent, you may not:
+
+  (a) redistribute, sublicense, rent, lease, or otherwise make the installers,
+      license bundles, or activation credentials available to any third party;
+
+  (b) reverse engineer, decompile, or disassemble the Product, or remove,
+      disable, or circumvent any licensing, activation, or fingerprint
+      mechanism — except to the extent such restriction is expressly prohibited
+      by applicable law;
+
+  (c) use the Product to provide a commercial hosted or managed service to
+      third parties;
+
+  (d) remove or alter any copyright, trademark, or proprietary notices.
+
+--------------------------------------------------------------------------------
+4. DOCUMENTATION
+--------------------------------------------------------------------------------
+
+The documentation in this repository (Markdown files and images under docs/) may
+be quoted, excerpted, or linked with clear attribution to DataZhagu and a link to
+this repository.
+
+Commercial republication, redistribution of translations, or inclusion in a paid
+product, course, or training material requires written permission.
+
+--------------------------------------------------------------------------------
+5. TRADEMARKS
+--------------------------------------------------------------------------------
+
+"DataZhagu", "数麦", and the DataZhagu logo are trademarks of Shanghai Shumai
+Data Technology Co., Ltd. No trademark or branding license is granted by this
+repository.
+
+--------------------------------------------------------------------------------
+6. NO WARRANTY
+--------------------------------------------------------------------------------
+
+The documentation and binaries in this repository are provided "as is", without
+warranty of any kind, express or implied, including but not limited to the
+warranties of merchantability, fitness for a particular purpose, and
+non-infringement. In no event shall the copyright holder be liable for any claim,
+damages, or other liability arising from the use of this repository's contents.
+
+Warranty and support commitments for licensed Product editions are defined solely
+in the applicable commercial agreement.
+
+--------------------------------------------------------------------------------
+7. THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+
+Third-party open-source components included in the Product remain governed by
+their own licenses, which are listed in the Product's third-party notices.
+
+--------------------------------------------------------------------------------
+8. CONTACT
+--------------------------------------------------------------------------------
+
+  Licensing and business:  support@shumai-data.com
+  Website:                 https://shumai-data.com
+
+--------------------------------------------------------------------------------
+
+If any provision of this notice conflicts with the applicable End User License
+Agreement or commercial agreement, the latter prevails.
