@@ -16,7 +16,7 @@
 | Start here | |
 |---|---|
 | 🚀 **Free 30-day trial** | [shumai-data.com](https://shumai-data.com) — register, claim the trial coupon in the console, activate inside the app |
-| 📦 **Download** | [GitHub Releases](https://github.com/shumai-data/datazhagu/releases) · [Gitee releases](https://gitee.com/esther2026/esther-official-resources/releases) — running it requires a license; the trial is claimed at the step above |
+| 📦 **Download** | [GitHub Releases](https://github.com/shumai-data/datazhagu/releases) · [Gitee releases](https://gitee.com/shumai-data/datazhagu/releases) — running it requires a license; the trial is claimed at the step above |
 | 📚 **Documentation** | [English manual](docs/en/index.md) · [中文说明书](docs/zh/index.md) · [FAQ](docs/en/12-faq.md) |
 | 🐛 **Support & feedback** | [Open a ticket](https://shumai-data.com) from your account — reaches support directly |
 | 📮 **Business & licensing** | [support@shumai-data.com](mailto:support@shumai-data.com) |

@@ -16,7 +16,7 @@
 | 从这里开始 | |
 |---|---|
 | 🚀 **30 天全功能试用** | [shumai-data.com](https://shumai-data.com) — 注册后在控制台领取试用券，在程序内激活 |
-| 📦 **下载安装包** | [GitHub Releases](https://github.com/shumai-data/datazhagu/releases) · [Gitee 发行版](https://gitee.com/esther2026/esther-official-resources/releases) — 安装后需要授权才能运行，试用券在上一步领取 |
+| 📦 **下载安装包** | [GitHub Releases](https://github.com/shumai-data/datazhagu/releases) · [Gitee 发行版](https://gitee.com/shumai-data/datazhagu/releases) — 安装后需要授权才能运行，试用券在上一步领取 |
 | 📚 **文档** | [中文说明书](docs/zh/index.md) · [English manual](docs/en/index.md) · [常见问题](docs/zh/12-faq.md) |
 | 🐛 **技术支持 / 反馈** | 用账号在 [shumai-data.com](https://shumai-data.com) 提交工单，直达支持团队 |
 | 📮 **商务与授权** | [support@shumai-data.com](mailto:support@shumai-data.com) |
